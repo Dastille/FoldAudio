@@ -181,6 +181,32 @@ def main() -> int:
             f"{statistics.median(c.b_over_c for c in rc):.4f}, median fold rate "
             f"{statistics.median(c.fold_rate for c in rc):.3f}/1000"
         )
+    print(
+        "\n## Context by data set (post hoc, added after the first look at results; no verdict)"
+    )
+    groups = {
+        "CWRU 48 kHz": [
+            c for c in cells if c.record.startswith("CWRU") and "@48k" in c.record
+        ],
+        "CWRU 12 kHz": [
+            c for c in cells if c.record.startswith("CWRU") and "@12k" in c.record
+        ],
+        "Paderborn 64 kHz": [c for c in cells if c.record.startswith("PU")],
+    }
+    for g, gc in groups.items():
+        q = [c for c in gc if c.fold_rate >= H2_RATE]
+        v = [c for c in gc if not c.itoh]
+        print(
+            f"{g:17s}: {len(gc)} cells, itoh {sum(c.itoh for c in gc)}; median b/s "
+            f"A {statistics.median(c.bits_a / c.n for c in gc):.3f} "
+            f"B {statistics.median(c.bits_b / c.n for c in gc):.3f} "
+            f"C {statistics.median(c.bits_c / c.n for c in gc):.3f}; "
+            f"median C/A {statistics.median(c.c_over_a for c in gc):.4f} "
+            f"(Itoh-violating {statistics.median(c.c_over_a for c in v) if v else float('nan'):.4f}, "
+            f"max {max(c.c_over_a for c in gc):.4f}); median B/C "
+            f"{statistics.median(c.b_over_c for c in gc):.4f}; H2-qualifying cells with "
+            f"B/C >= {H2_BAR}: {sum(c.b_over_c >= H2_BAR for c in q)}/{len(q)}"
+        )
     print(f"\n# wall {time.time() - t0:.1f} s, CPU {time.process_time() - c0:.1f} s")
     return 1 if invalid else 0
 
