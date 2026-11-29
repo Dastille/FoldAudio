@@ -1,0 +1,208 @@
+# FS-2 storage cost of the fold domain, prereg-2026-11-29-fs2.md
+# 2026-11-29 18:20 EST; Python 3.13.5; numpy 2.5.4
+# N=120000 B=16 L=32768 ratios=(0.8, 0.6, 0.5, 0.4, 0.33, 0.25) neg=1.25 block=256 header A/B=192 C=256 bits
+# cost = (header + block-adaptive Rice/escape payload) / N, bits/sample; H0 = zero-order entropy, no header (secondary)
+
+## Positive control (50 Hz tone + 1e-3 noise, seed 20261129, r=0.25)
+tone                     r=0.25 itoh=Y maxdk=   1606 folds=  1000 rate=   8.333 | A 10.4724 B 13.0026 C 10.4729 b/s | C/A 1.0001 B/C 1.2415 | H0 A 10.3072 B 12.2082 C 10.3072 | sumC 1.00000 |eA|>=L 0 rt=OK
+positive control |C/A-1| = 0.00005 (bar 0.005): PASS
+
+## Negative control (r=1.25, no folding) on tone + 25 records
+tone                     f==k True payload A 971742 B 971742 C 971742 rt=OK PASS
+CWRU 97@48k              f==k True payload A 1535628 B 1535628 C 1535628 rt=OK PASS
+CWRU 109@48k             f==k True payload A 1357933 B 1357933 C 1357933 rt=OK PASS
+CWRU 122@48k             f==k True payload A 1302049 B 1302049 C 1302049 rt=OK PASS
+CWRU 135@48k             f==k True payload A 1120753 B 1120753 C 1120753 rt=OK PASS
+CWRU 213@48k             f==k True payload A 1197408 B 1197408 C 1197408 rt=OK PASS
+CWRU 226@48k             f==k True payload A 1293176 B 1293176 C 1293176 rt=OK PASS
+CWRU 238@48k             f==k True payload A 1058333 B 1058333 C 1058333 rt=OK PASS
+CWRU 105@12k             f==k True payload A 1654138 B 1654138 C 1746266 rt=OK FAIL
+CWRU 118@12k             f==k True payload A 1680481 B 1680481 C 1824357 rt=OK FAIL
+CWRU 130@12k             f==k True payload A 1545136 B 1545136 C 1753770 rt=OK FAIL
+CWRU 209@12k             f==k True payload A 1547056 B 1547056 C 1704656 rt=OK FAIL
+CWRU 222@12k             f==k True payload A 1523636 B 1523636 C 1629124 rt=OK FAIL
+CWRU 234@12k             f==k True payload A 1476273 B 1476273 C 1559296 rt=OK FAIL
+PU K001/N15_M07_F10      f==k True payload A 1555937 B 1555937 C 1555937 rt=OK PASS
+PU K001/N09_M07_F10      f==k True payload A 1463997 B 1463997 C 1463997 rt=OK PASS
+PU K001/N15_M01_F10      f==k True payload A 1515723 B 1515723 C 1515723 rt=OK PASS
+PU K001/N15_M07_F04      f==k True payload A 1547451 B 1547451 C 1547451 rt=OK PASS
+PU KA04/N15_M07_F10      f==k True payload A 1492881 B 1492881 C 1492881 rt=OK PASS
+PU KA04/N09_M07_F10      f==k True payload A 1497213 B 1497213 C 1497213 rt=OK PASS
+PU KA04/N15_M01_F10      f==k True payload A 1477402 B 1477402 C 1477402 rt=OK PASS
+PU KA04/N15_M07_F04      f==k True payload A 1538885 B 1538885 C 1538885 rt=OK PASS
+PU KI04/N15_M07_F10      f==k True payload A 1560922 B 1560922 C 1560922 rt=OK PASS
+PU KI04/N09_M07_F10      f==k True payload A 1498144 B 1498144 C 1498144 rt=OK PASS
+PU KI04/N15_M01_F10      f==k True payload A 1567121 B 1567121 C 1567121 rt=OK PASS
+PU KI04/N15_M07_F04      f==k True payload A 1564979 B 1564979 C 1564979 rt=OK PASS
+negative control: 20/26 PASS
+
+## Measured cells (25 records x 6 ratios)
+CWRU 97@48k              r=0.8  itoh=Y maxdk=  16966 folds=    30 rate=   0.250 | A 13.4725 B 13.4926 C 13.4730 b/s | C/A 1.0000 B/C 1.0015 | H0 A 13.1781 B 13.1863 C 13.1781 | sumC 0.76184 |eA|>=L 0 rt=OK
+CWRU 97@48k              r=0.6  itoh=Y maxdk=  22621 folds=   908 rate=   7.567 | A 13.8475 B 14.4940 C 13.8481 b/s | C/A 1.0000 B/C 1.0466 | H0 A 13.5648 B 14.0329 C 13.5648 | sumC 0.76184 |eA|>=L 0 rt=OK
+CWRU 97@48k              r=0.5  itoh=Y maxdk=  27145 folds=  3558 rate=  29.650 | A 14.0982 B 15.3062 C 14.0988 b/s | C/A 1.0000 B/C 1.0856 | H0 A 13.8038 B 14.7121 C 13.8038 | sumC 0.76184 |eA|>=L 0 rt=OK
+CWRU 97@48k              r=0.4  itoh=N maxdk=  33932 folds=  8970 rate=  74.751 | A 14.4724 B 15.8981 C 14.8321 b/s | C/A 1.0249 B/C 1.0719 | H0 A 14.0932 B 15.2201 C 14.4472 | sumC 0.97815 |eA|>=L 0 rt=OK
+CWRU 97@48k              r=0.33 itoh=N maxdk=  41130 folds= 14940 rate= 124.501 | A 14.7352 B 16.2166 C 15.1455 b/s | C/A 1.0278 B/C 1.0707 | H0 A 14.3340 B 15.5062 C 14.6009 | sumC 1.00000 |eA|>=L 0 rt=OK
+CWRU 97@48k              r=0.25 itoh=N maxdk=  54291 folds= 22972 rate= 191.435 | A 15.0982 B 16.4659 C 15.7122 b/s | C/A 1.0407 B/C 1.0480 | H0 A 14.6731 B 15.6026 C 15.0660 | sumC 1.00000 |eA|>=L 2 rt=OK
+CWRU 109@48k             r=0.8  itoh=Y maxdk=  17070 folds=   178 rate=   1.483 | A 11.9465 B 12.8759 C 11.9471 b/s | C/A 1.0000 B/C 1.0778 | H0 A 11.8064 B 12.5951 C 11.8064 | sumC 0.84827 |eA|>=L 0 rt=OK
+CWRU 109@48k             r=0.6  itoh=Y maxdk=  22761 folds=  1060 rate=   8.833 | A 12.3832 B 14.0575 C 12.3837 b/s | C/A 1.0000 B/C 1.1352 | H0 A 12.2057 B 13.6346 C 12.2057 | sumC 0.84827 |eA|>=L 0 rt=OK
+CWRU 109@48k             r=0.5  itoh=Y maxdk=  27313 folds=  1834 rate=  15.283 | A 12.6584 B 14.4549 C 12.6590 b/s | C/A 1.0000 B/C 1.1419 | H0 A 12.4565 B 13.9783 C 12.4565 | sumC 0.84827 |eA|>=L 0 rt=OK
+CWRU 109@48k             r=0.4  itoh=N maxdk=  34141 folds=  2890 rate=  24.084 | A 12.9465 B 14.8598 C 13.4117 b/s | C/A 1.0359 B/C 1.1080 | H0 A 12.7604 B 14.3331 C 13.2191 | sumC 0.96033 |eA|>=L 0 rt=OK
+CWRU 109@48k             r=0.33 itoh=N maxdk=  41383 folds=  4406 rate=  36.717 | A 13.2299 B 15.2105 C 13.8210 b/s | C/A 1.0447 B/C 1.1005 | H0 A 13.0202 B 14.6399 C 13.5775 | sumC 0.99994 |eA|>=L 0 rt=OK
+CWRU 109@48k             r=0.25 itoh=N maxdk=  54626 folds=  7824 rate=  65.201 | A 13.6584 B 15.6885 C 14.2878 b/s | C/A 1.0461 B/C 1.0980 | H0 A 13.3872 B 15.0440 C 13.9873 | sumC 0.99994 |eA|>=L 0 rt=OK
+CWRU 122@48k             r=0.8  itoh=Y maxdk=  14233 folds=    14 rate=   0.117 | A 11.5383 B 11.5997 C 11.5388 b/s | C/A 1.0000 B/C 1.0053 | H0 A 11.2177 B 11.2670 C 11.2177 | sumC 0.85950 |eA|>=L 0 rt=OK
+CWRU 122@48k             r=0.6  itoh=Y maxdk=  18977 folds=   482 rate=   4.017 | A 11.9044 B 13.6186 C 11.9049 b/s | C/A 1.0000 B/C 1.1439 | H0 A 11.6252 B 13.2809 C 11.6252 | sumC 0.85950 |eA|>=L 0 rt=OK
+CWRU 122@48k             r=0.5  itoh=Y maxdk=  22772 folds=  1600 rate=  13.333 | A 12.1669 B 14.4781 C 12.1674 b/s | C/A 1.0000 B/C 1.1899 | H0 A 11.8813 B 14.0520 C 11.8813 | sumC 0.85950 |eA|>=L 0 rt=OK
+CWRU 122@48k             r=0.4  itoh=Y maxdk=  28466 folds=  4330 rate=  36.084 | A 12.5383 B 15.2183 C 12.5388 b/s | C/A 1.0000 B/C 1.2137 | H0 A 12.1948 B 14.6366 C 12.1948 | sumC 0.85950 |eA|>=L 0 rt=OK
+CWRU 122@48k             r=0.33 itoh=N maxdk=  34503 folds=  7722 rate=  64.351 | A 12.7861 B 15.6868 C 13.6324 b/s | C/A 1.0662 B/C 1.1507 | H0 A 12.4606 B 15.0191 C 13.3942 | sumC 0.96442 |eA|>=L 0 rt=OK
+CWRU 122@48k             r=0.25 itoh=N maxdk=  45545 folds= 13390 rate= 111.584 | A 13.1668 B 16.1147 C 14.1705 b/s | C/A 1.0762 B/C 1.1372 | H0 A 12.8451 B 15.4081 C 13.9191 | sumC 0.99512 |eA|>=L 0 rt=OK
+CWRU 135@48k             r=0.8  itoh=Y maxdk=  16520 folds=   384 rate=   3.200 | A  9.9908 B 13.0162 C  9.9914 b/s | C/A 1.0001 B/C 1.3027 | H0 A  9.9323 B 12.7852 C  9.9323 | sumC 0.82080 |eA|>=L 0 rt=OK
+CWRU 135@48k             r=0.6  itoh=Y maxdk=  22028 folds=  1690 rate=  14.083 | A 10.3982 B 14.0551 C 10.3987 b/s | C/A 1.0001 B/C 1.3516 | H0 A 10.3403 B 13.6723 C 10.3403 | sumC 0.82080 |eA|>=L 0 rt=OK
+CWRU 135@48k             r=0.5  itoh=Y maxdk=  26434 folds=  3276 rate=  27.300 | A 10.6569 B 14.5775 C 10.6574 b/s | C/A 1.0001 B/C 1.3678 | H0 A 10.5983 B 14.1261 C 10.5983 | sumC 0.82080 |eA|>=L 0 rt=OK
+CWRU 135@48k             r=0.4  itoh=N maxdk=  33042 folds=  4984 rate=  41.534 | A 10.9907 B 14.9493 C 13.0400 b/s | C/A 1.1865 B/C 1.1464 | H0 A 10.9120 B 14.4715 C 12.9534 | sumC 0.95862 |eA|>=L 0 rt=OK
+CWRU 135@48k             r=0.33 itoh=N maxdk=  40051 folds=  6372 rate=  53.100 | A 11.2631 B 15.1756 C 13.4843 b/s | C/A 1.1972 B/C 1.1254 | H0 A 11.1809 B 14.6968 C 13.3111 | sumC 0.99988 |eA|>=L 0 rt=OK
+CWRU 135@48k             r=0.25 itoh=N maxdk=  52867 folds=  9174 rate=  76.451 | A 11.6568 B 15.4870 C 14.0580 b/s | C/A 1.2060 B/C 1.1017 | H0 A 11.5681 B 14.9886 C 13.8056 | sumC 1.00000 |eA|>=L 0 rt=OK
+CWRU 213@48k             r=0.8  itoh=Y maxdk=  13109 folds=   118 rate=   0.983 | A 10.6291 B 12.3019 C 10.6296 b/s | C/A 1.0001 B/C 1.1573 | H0 A 10.6052 B 12.1701 C 10.6052 | sumC 0.88416 |eA|>=L 0 rt=OK
+CWRU 213@48k             r=0.6  itoh=Y maxdk=  17479 folds=  1008 rate=   8.400 | A 11.0377 B 13.9207 C 11.0382 b/s | C/A 1.0000 B/C 1.2611 | H0 A 11.0103 B 13.6515 C 11.0103 | sumC 0.88416 |eA|>=L 0 rt=OK
+CWRU 213@48k             r=0.5  itoh=Y maxdk=  20974 folds=  2058 rate=  17.150 | A 11.3042 B 14.4632 C 11.3047 b/s | C/A 1.0000 B/C 1.2794 | H0 A 11.2677 B 14.0934 C 11.2677 | sumC 0.88416 |eA|>=L 0 rt=OK
+CWRU 213@48k             r=0.4  itoh=Y maxdk=  26218 folds=  4280 rate=  35.667 | A 11.6289 B 15.0630 C 11.6295 b/s | C/A 1.0000 B/C 1.2952 | H0 A 11.5794 B 14.5616 C 11.5794 | sumC 0.88416 |eA|>=L 0 rt=OK
+CWRU 213@48k             r=0.33 itoh=Y maxdk=  31779 folds=  6564 rate=  54.700 | A 11.9016 B 15.4446 C 11.9021 b/s | C/A 1.0000 B/C 1.2976 | H0 A 11.8467 B 14.8753 C 11.8467 | sumC 0.88416 |eA|>=L 0 rt=OK
+CWRU 213@48k             r=0.25 itoh=N maxdk=  41949 folds= 10735 rate=  89.459 | A 12.3040 B 15.8682 C 13.7301 b/s | C/A 1.1159 B/C 1.1557 | H0 A 12.2302 B 15.2494 C 13.5858 | sumC 0.99994 |eA|>=L 0 rt=OK
+CWRU 226@48k             r=0.8  itoh=Y maxdk=  13211 folds=    10 rate=   0.083 | A 11.4260 B 11.4882 C 11.4265 b/s | C/A 1.0000 B/C 1.0054 | H0 A 10.9326 B 10.9866 C 10.9326 | sumC 0.92249 |eA|>=L 0 rt=OK
+CWRU 226@48k             r=0.6  itoh=Y maxdk=  17614 folds=   134 rate=   1.117 | A 11.8279 B 12.6352 C 11.8285 b/s | C/A 1.0000 B/C 1.0682 | H0 A 11.3397 B 12.2924 C 11.3397 | sumC 0.92249 |eA|>=L 0 rt=OK
+CWRU 226@48k             r=0.5  itoh=Y maxdk=  21136 folds=   536 rate=   4.467 | A 12.0724 B 13.6083 C 12.0729 b/s | C/A 1.0000 B/C 1.1272 | H0 A 11.5966 B 13.2404 C 11.5966 | sumC 0.92249 |eA|>=L 0 rt=OK
+CWRU 226@48k             r=0.4  itoh=Y maxdk=  26420 folds=  2150 rate=  17.917 | A 12.4255 B 14.5413 C 12.4261 b/s | C/A 1.0000 B/C 1.1702 | H0 A 11.9104 B 13.9760 C 11.9104 | sumC 0.92249 |eA|>=L 0 rt=OK
+CWRU 226@48k             r=0.33 itoh=Y maxdk=  32025 folds=  4654 rate=  38.784 | A 12.7098 B 15.1837 C 12.7104 b/s | C/A 1.0000 B/C 1.1946 | H0 A 12.1785 B 14.4536 C 12.1785 | sumC 0.92249 |eA|>=L 0 rt=OK
+CWRU 226@48k             r=0.25 itoh=N maxdk=  42273 folds=  9324 rate=  77.701 | A 13.0722 B 15.8116 C 13.4143 b/s | C/A 1.0262 B/C 1.1787 | H0 A 12.5626 B 15.0287 C 13.2353 | sumC 0.98712 |eA|>=L 0 rt=OK
+CWRU 238@48k             r=0.8  itoh=Y maxdk=  13446 folds=    18 rate=   0.150 | A  9.4649 B 10.0682 C  9.4654 b/s | C/A 1.0001 B/C 1.0637 | H0 A  9.4858 B 10.1362 C  9.4858 | sumC 0.86340 |eA|>=L 0 rt=OK
+CWRU 238@48k             r=0.6  itoh=Y maxdk=  17929 folds=   186 rate=   1.550 | A  9.8799 B 11.7060 C  9.8804 b/s | C/A 1.0001 B/C 1.1848 | H0 A  9.8938 B 11.7263 C  9.8938 | sumC 0.86340 |eA|>=L 0 rt=OK
+CWRU 238@48k             r=0.5  itoh=Y maxdk=  21514 folds=   402 rate=   3.350 | A 10.1456 B 12.2711 C 10.1461 b/s | C/A 1.0001 B/C 1.2094 | H0 A 10.1518 B 12.2405 C 10.1518 | sumC 0.86340 |eA|>=L 0 rt=OK
+CWRU 238@48k             r=0.4  itoh=Y maxdk=  26893 folds=   820 rate=   6.833 | A 10.4646 B 12.8515 C 10.4651 b/s | C/A 1.0001 B/C 1.2280 | H0 A 10.4666 B 12.7601 C 10.4666 | sumC 0.86340 |eA|>=L 0 rt=OK
+CWRU 238@48k             r=0.33 itoh=Y maxdk=  32597 folds=  1092 rate=   9.100 | A 10.7403 B 13.1456 C 10.7408 b/s | C/A 1.0000 B/C 1.2239 | H0 A 10.7377 B 13.0257 C 10.7377 | sumC 0.86340 |eA|>=L 0 rt=OK
+CWRU 238@48k             r=0.25 itoh=N maxdk=  43028 folds=  1764 rate=  14.700 | A 11.1451 B 13.6308 C 11.8668 b/s | C/A 1.0648 B/C 1.1487 | H0 A 11.1262 B 13.4560 C 11.9166 | sumC 0.99982 |eA|>=L 0 rt=OK
+CWRU 105@12k             r=0.8  itoh=N maxdk=  51699 folds=   138 rate=   1.150 | A 14.4441 B 14.4561 C 15.1327 b/s | C/A 1.0477 B/C 0.9553 | H0 A 14.1101 B 14.1062 C 14.7066 | sumC 1.00000 |eA|>=L 0 rt=OK
+CWRU 105@12k             r=0.6  itoh=N maxdk=  68932 folds=  1305 rate=  10.875 | A 14.8348 B 14.8895 C 15.5467 b/s | C/A 1.0480 B/C 0.9577 | H0 A 14.4581 B 14.4737 C 15.0033 | sumC 1.00000 |eA|>=L 22 rt=OK
+CWRU 105@12k             r=0.5  itoh=N maxdk=  82719 folds=  3715 rate=  30.959 | A 15.0791 B 15.1897 C 15.7293 b/s | C/A 1.0431 B/C 0.9657 | H0 A 14.6732 B 14.7244 C 15.1597 | sumC 0.99994 |eA|>=L 215 rt=OK
+CWRU 105@12k             r=0.4  itoh=N maxdk= 103399 folds=  8068 rate=  67.234 | A 15.4440 B 15.5770 C 15.8963 b/s | C/A 1.0293 B/C 0.9799 | H0 A 14.9213 B 15.0091 C 15.3130 | sumC 1.00000 |eA|>=L 1104 rt=OK
+CWRU 105@12k             r=0.33 itoh=N maxdk= 125332 folds= 12949 rate= 107.909 | A 15.7228 B 15.7841 C 16.0032 b/s | C/A 1.0178 B/C 0.9863 | H0 A 15.1281 B 15.2036 C 15.4074 | sumC 1.00000 |eA|>=L 2967 rt=OK
+CWRU 105@12k             r=0.25 itoh=N maxdk= 165438 folds= 22459 rate= 187.160 | A 16.0791 B 16.0218 C 16.0408 b/s | C/A 0.9976 B/C 0.9988 | H0 A 15.4061 B 15.3989 C 15.4959 | sumC 1.00000 |eA|>=L 7434 rt=OK
+CWRU 118@12k             r=0.8  itoh=N maxdk=  55352 folds=    98 rate=   0.817 | A 14.6931 B 14.7000 C 15.8267 b/s | C/A 1.0772 B/C 0.9288 | H0 A 14.2829 B 14.2845 C 15.2673 | sumC 0.99957 |eA|>=L 0 rt=OK
+CWRU 118@12k             r=0.6  itoh=N maxdk=  73801 folds=  2010 rate=  16.750 | A 15.0646 B 15.1774 C 16.0149 b/s | C/A 1.0631 B/C 0.9477 | H0 A 14.6316 B 14.6835 C 15.4717 | sumC 0.99982 |eA|>=L 4 rt=OK
+CWRU 118@12k             r=0.5  itoh=N maxdk=  88562 folds=  6883 rate=  57.359 | A 15.3564 B 15.6162 C 16.0377 b/s | C/A 1.0444 B/C 0.9737 | H0 A 14.8457 B 14.9973 C 15.5261 | sumC 0.99994 |eA|>=L 58 rt=OK
+CWRU 118@12k             r=0.4  itoh=N maxdk= 110703 folds= 18247 rate= 152.060 | A 15.6931 B 16.0196 C 16.0412 b/s | C/A 1.0222 B/C 0.9987 | H0 A 15.0945 B 15.3703 C 15.5470 | sumC 0.99988 |eA|>=L 621 rt=OK
+CWRU 118@12k             r=0.33 itoh=N maxdk= 134186 folds= 32098 rate= 267.486 | A 15.9296 B 16.2881 C 16.0412 b/s | C/A 1.0070 B/C 1.0154 | H0 A 15.2932 B 15.5501 C 15.5503 | sumC 1.00000 |eA|>=L 2408 rt=OK
+CWRU 118@12k             r=0.25 itoh=N maxdk= 177124 folds= 52873 rate= 440.612 | A 16.3564 B 16.4859 C 16.0412 b/s | C/A 0.9807 B/C 1.0277 | H0 A 15.5647 B 15.5855 C 15.5482 | sumC 0.99994 |eA|>=L 9390 rt=OK
+CWRU 130@12k             r=0.8  itoh=N maxdk=  58484 folds=   628 rate=   5.233 | A 13.5586 B 13.6896 C 15.1447 b/s | C/A 1.1170 B/C 0.9039 | H0 A 13.2411 B 13.2548 C 14.5304 | sumC 0.99994 |eA|>=L 0 rt=OK
+CWRU 130@12k             r=0.6  itoh=N maxdk=  77980 folds=  4510 rate=  37.584 | A 13.9305 B 14.4431 C 15.3991 b/s | C/A 1.1054 B/C 0.9379 | H0 A 13.6113 B 13.8212 C 14.7837 | sumC 0.99988 |eA|>=L 0 rt=OK
+CWRU 130@12k             r=0.5  itoh=N maxdk=  93575 folds=  8326 rate=  69.384 | A 14.1933 B 14.8237 C 15.5173 b/s | C/A 1.0933 B/C 0.9553 | H0 A 13.8420 B 14.1618 C 14.9241 | sumC 1.00000 |eA|>=L 0 rt=OK
+CWRU 130@12k             r=0.4  itoh=N maxdk= 116970 folds= 14102 rate= 117.518 | A 14.5586 B 15.1271 C 15.6497 b/s | C/A 1.0750 B/C 0.9666 | H0 A 14.1162 B 14.5033 C 15.0664 | sumC 1.00000 |eA|>=L 4 rt=OK
+CWRU 130@12k             r=0.33 itoh=N maxdk= 141782 folds= 18776 rate= 156.468 | A 14.8098 B 15.3246 C 15.7398 b/s | C/A 1.0628 B/C 0.9736 | H0 A 14.3453 B 14.7226 C 15.1709 | sumC 1.00000 |eA|>=L 118 rt=OK
+CWRU 130@12k             r=0.25 itoh=N maxdk= 187151 folds= 23035 rate= 191.960 | A 15.1932 B 15.5773 C 15.9048 b/s | C/A 1.0468 B/C 0.9794 | H0 A 14.6696 B 14.9781 C 15.3269 | sumC 1.00000 |eA|>=L 1429 rt=OK
+CWRU 209@12k             r=0.8  itoh=N maxdk=  51986 folds=   152 rate=   1.267 | A 13.5557 B 13.5786 C 14.8306 b/s | C/A 1.0940 B/C 0.9156 | H0 A 13.3327 B 13.3296 C 14.4472 | sumC 0.99847 |eA|>=L 0 rt=OK
+CWRU 209@12k             r=0.6  itoh=N maxdk=  69315 folds=   966 rate=   8.050 | A 13.9485 B 14.0537 C 15.2070 b/s | C/A 1.0902 B/C 0.9242 | H0 A 13.7072 B 13.7310 C 14.7690 | sumC 0.99994 |eA|>=L 0 rt=OK
+CWRU 209@12k             r=0.5  itoh=N maxdk=  83178 folds=  2109 rate=  17.575 | A 14.2149 B 14.3762 C 15.4275 b/s | C/A 1.0853 B/C 0.9319 | H0 A 13.9402 B 13.9825 C 14.9474 | sumC 0.99982 |eA|>=L 0 rt=OK
+CWRU 209@12k             r=0.4  itoh=N maxdk= 103972 folds=  4427 rate=  36.892 | A 14.5558 B 14.7777 C 15.6728 b/s | C/A 1.0767 B/C 0.9429 | H0 A 14.2187 B 14.3166 C 15.1378 | sumC 0.99994 |eA|>=L 15 rt=OK
+CWRU 209@12k             r=0.33 itoh=N maxdk= 126026 folds=  7187 rate=  59.892 | A 14.8216 B 15.1072 C 15.8354 b/s | C/A 1.0684 B/C 0.9540 | H0 A 14.4541 B 14.6054 C 15.2813 | sumC 1.00000 |eA|>=L 78 rt=OK
+CWRU 209@12k             r=0.25 itoh=N maxdk= 166355 folds= 13939 rate= 116.159 | A 15.2149 B 15.6201 C 15.9644 b/s | C/A 1.0493 B/C 0.9784 | H0 A 14.7757 B 15.0379 C 15.4206 | sumC 1.00000 |eA|>=L 448 rt=OK
+CWRU 222@12k             r=0.8  itoh=N maxdk=  58616 folds=    28 rate=   0.233 | A 13.3199 B 13.3196 C 14.1921 b/s | C/A 1.0655 B/C 0.9385 | H0 A 12.9980 B 12.9984 C 13.9461 | sumC 0.99854 |eA|>=L 0 rt=OK
+CWRU 222@12k             r=0.6  itoh=N maxdk=  78154 folds=   101 rate=   0.842 | A 13.7512 B 13.7517 C 14.6326 b/s | C/A 1.0641 B/C 0.9398 | H0 A 13.3839 B 13.3872 C 14.3004 | sumC 0.99976 |eA|>=L 0 rt=OK
+CWRU 222@12k             r=0.5  itoh=N maxdk=  93785 folds=   175 rate=   1.458 | A 13.9847 B 13.9857 C 14.8772 b/s | C/A 1.0638 B/C 0.9401 | H0 A 13.6261 B 13.6314 C 14.5228 | sumC 0.99945 |eA|>=L 0 rt=OK
+CWRU 222@12k             r=0.4  itoh=N maxdk= 117231 folds=   355 rate=   2.958 | A 14.3199 B 14.3216 C 15.1774 b/s | C/A 1.0599 B/C 0.9436 | H0 A 13.9166 B 13.9241 C 14.7783 | sumC 0.99982 |eA|>=L 2 rt=OK
+CWRU 222@12k             r=0.33 itoh=N maxdk= 142099 folds=   654 rate=   5.450 | A 14.6251 B 14.6372 C 15.4598 b/s | C/A 1.0571 B/C 0.9468 | H0 A 14.1603 B 14.1774 C 14.9870 | sumC 0.99994 |eA|>=L 13 rt=OK
+CWRU 222@12k             r=0.25 itoh=N maxdk= 187570 folds=  1908 rate=  15.900 | A 14.9847 B 15.0276 C 15.7900 b/s | C/A 1.0537 B/C 0.9517 | H0 A 14.5015 B 14.5397 C 15.2536 | sumC 0.99994 |eA|>=L 68 rt=OK
+CWRU 234@12k             r=0.8  itoh=N maxdk=  61009 folds=    58 rate=   0.483 | A 12.9441 B 12.9451 C 13.6171 b/s | C/A 1.0520 B/C 0.9507 | H0 A 12.7323 B 12.7187 C 13.0888 | sumC 0.99994 |eA|>=L 0 rt=OK
+CWRU 234@12k             r=0.6  itoh=N maxdk=  81345 folds=   458 rate=   3.817 | A 13.3620 B 13.3728 C 14.0011 b/s | C/A 1.0478 B/C 0.9551 | H0 A 13.1115 B 13.0723 C 13.4421 | sumC 0.99963 |eA|>=L 3 rt=OK
+CWRU 234@12k             r=0.5  itoh=N maxdk=  97614 folds=  1020 rate=   8.500 | A 13.6242 B 13.6581 C 14.2185 b/s | C/A 1.0436 B/C 0.9606 | H0 A 13.3481 B 13.3074 C 13.6597 | sumC 1.00000 |eA|>=L 31 rt=OK
+CWRU 234@12k             r=0.4  itoh=N maxdk= 122017 folds=  2105 rate=  17.542 | A 13.9439 B 13.9957 C 14.4601 b/s | C/A 1.0370 B/C 0.9679 | H0 A 13.6345 B 13.5838 C 13.9153 | sumC 0.99976 |eA|>=L 152 rt=OK
+CWRU 234@12k             r=0.33 itoh=N maxdk= 147900 folds=  3424 rate=  28.534 | A 14.2258 B 14.2608 C 14.6467 b/s | C/A 1.0296 B/C 0.9737 | H0 A 13.8746 B 13.8122 C 14.1200 | sumC 0.99988 |eA|>=L 319 rt=OK
+CWRU 234@12k             r=0.25 itoh=N maxdk= 195228 folds=  5822 rate=  48.517 | A 14.6242 B 14.6088 C 14.8972 b/s | C/A 1.0187 B/C 0.9806 | H0 A 14.2124 B 14.1379 C 14.4045 | sumC 1.00000 |eA|>=L 856 rt=OK
+PU K001/N15_M07_F10      r=0.8  itoh=N maxdk=  41891 folds=    30 rate=   0.250 | A 13.5995 B 13.5986 C 13.8749 b/s | C/A 1.0203 B/C 0.9801 | H0 A 13.2980 B 13.2970 C 13.6221 | sumC 0.99823 |eA|>=L 15 rt=OK
+PU K001/N15_M07_F10      r=0.6  itoh=N maxdk=  55855 folds=   194 rate=   1.617 | A 14.0238 B 14.0210 C 14.2692 b/s | C/A 1.0175 B/C 0.9826 | H0 A 13.6622 B 13.6536 C 13.9722 | sumC 0.99854 |eA|>=L 95 rt=OK
+PU K001/N15_M07_F10      r=0.5  itoh=N maxdk=  67026 folds=   918 rate=   7.650 | A 14.2680 B 14.2599 C 14.5187 b/s | C/A 1.0176 B/C 0.9822 | H0 A 13.8879 B 13.8866 C 14.1874 | sumC 0.99988 |eA|>=L 441 rt=OK
+PU K001/N15_M07_F10      r=0.4  itoh=N maxdk=  83781 folds=  2894 rate=  24.117 | A 14.5995 B 14.5551 C 14.8089 b/s | C/A 1.0143 B/C 0.9829 | H0 A 14.1565 B 14.1442 C 14.4294 | sumC 0.99982 |eA|>=L 1434 rt=OK
+PU K001/N15_M07_F10      r=0.33 itoh=N maxdk= 101554 folds=  5120 rate=  42.667 | A 14.8905 B 14.7954 C 15.0148 b/s | C/A 1.0084 B/C 0.9854 | H0 A 14.3853 B 14.3621 C 14.6198 | sumC 0.99994 |eA|>=L 2560 rt=OK
+PU K001/N15_M07_F10      r=0.25 itoh=N maxdk= 134051 folds=  9078 rate=  75.651 | A 15.2680 B 15.0664 C 15.2487 b/s | C/A 0.9987 B/C 0.9880 | H0 A 14.6999 B 14.6328 C 14.7372 | sumC 1.00000 |eA|>=L 4472 rt=OK
+PU K001/N09_M07_F10      r=0.8  itoh=N maxdk=  40653 folds=    14 rate=   0.117 | A 12.8548 B 12.8548 C 13.2124 b/s | C/A 1.0278 B/C 0.9729 | H0 A 12.4464 B 12.4462 C 13.0446 | sumC 0.99603 |eA|>=L 6 rt=OK
+PU K001/N09_M07_F10      r=0.6  itoh=N maxdk=  54203 folds=   138 rate=   1.150 | A 13.2607 B 13.2574 C 13.6184 b/s | C/A 1.0270 B/C 0.9735 | H0 A 12.8149 B 12.8137 C 13.4029 | sumC 0.99860 |eA|>=L 70 rt=OK
+PU K001/N09_M07_F10      r=0.5  itoh=N maxdk=  65044 folds=   360 rate=   3.000 | A 13.5355 B 13.5290 C 13.8738 b/s | C/A 1.0250 B/C 0.9751 | H0 A 13.0470 B 13.0442 C 13.6313 | sumC 0.99915 |eA|>=L 181 rt=OK
+PU K001/N09_M07_F10      r=0.4  itoh=N maxdk=  81305 folds=  1312 rate=  10.933 | A 13.8549 B 13.8320 C 14.1753 b/s | C/A 1.0231 B/C 0.9758 | H0 A 13.3238 B 13.3234 C 13.8965 | sumC 0.99988 |eA|>=L 659 rt=OK
+PU K001/N09_M07_F10      r=0.33 itoh=N maxdk=  98552 folds=  2910 rate=  24.250 | A 14.1256 B 14.0646 C 14.4104 b/s | C/A 1.0202 B/C 0.9760 | H0 A 13.5600 B 13.5520 C 14.1056 | sumC 0.99994 |eA|>=L 1441 rt=OK
+PU K001/N09_M07_F10      r=0.25 itoh=N maxdk= 130088 folds=  6078 rate=  50.650 | A 14.5356 B 14.3788 C 14.6988 b/s | C/A 1.0112 B/C 0.9782 | H0 A 13.8922 B 13.8694 C 14.3798 | sumC 0.99976 |eA|>=L 3037 rt=OK
+PU K001/N15_M01_F10      r=0.8  itoh=N maxdk=  39199 folds=    14 rate=   0.117 | A 13.2737 B 13.2733 C 13.5230 b/s | C/A 1.0188 B/C 0.9815 | H0 A 12.9981 B 12.9994 C 13.3143 | sumC 0.99774 |eA|>=L 7 rt=OK
+PU K001/N15_M01_F10      r=0.6  itoh=N maxdk=  52265 folds=   108 rate=   0.900 | A 13.6929 B 13.6911 C 13.9363 b/s | C/A 1.0178 B/C 0.9824 | H0 A 13.3688 B 13.3687 C 13.6760 | sumC 0.99890 |eA|>=L 52 rt=OK
+PU K001/N15_M01_F10      r=0.5  itoh=N maxdk=  62718 folds=   354 rate=   2.950 | A 13.9622 B 13.9572 C 14.1953 b/s | C/A 1.0167 B/C 0.9832 | H0 A 13.5972 B 13.5977 C 13.8984 | sumC 0.99963 |eA|>=L 169 rt=OK
+PU K001/N15_M01_F10      r=0.4  itoh=N maxdk=  78398 folds=  1220 rate=  10.167 | A 14.2736 B 14.2543 C 14.4923 b/s | C/A 1.0153 B/C 0.9836 | H0 A 13.8765 B 13.8716 C 14.1609 | sumC 0.99994 |eA|>=L 601 rt=OK
+PU K001/N15_M01_F10      r=0.33 itoh=N maxdk=  95027 folds=  2608 rate=  21.734 | A 14.5522 B 14.4984 C 14.7282 b/s | C/A 1.0121 B/C 0.9844 | H0 A 14.0999 B 14.0956 C 14.3691 | sumC 0.99969 |eA|>=L 1280 rt=OK
+PU K001/N15_M01_F10      r=0.25 itoh=N maxdk= 125436 folds=  5568 rate=  46.400 | A 14.9622 B 14.8395 C 15.0286 b/s | C/A 1.0044 B/C 0.9874 | H0 A 14.4371 B 14.4016 C 14.6288 | sumC 0.99988 |eA|>=L 2782 rt=OK
+PU K001/N15_M07_F04      r=0.8  itoh=N maxdk=  41771 folds=    34 rate=   0.283 | A 13.5216 B 13.5212 C 13.8145 b/s | C/A 1.0217 B/C 0.9788 | H0 A 13.1839 B 13.1840 C 13.5394 | sumC 0.99658 |eA|>=L 17 rt=OK
+PU K001/N15_M07_F04      r=0.6  itoh=N maxdk=  55696 folds=   328 rate=   2.733 | A 13.9552 B 13.9516 C 14.2189 b/s | C/A 1.0189 B/C 0.9812 | H0 A 13.5451 B 13.5493 C 13.8916 | sumC 0.99890 |eA|>=L 159 rt=OK
+PU K001/N15_M07_F04      r=0.5  itoh=N maxdk=  66835 folds=  1064 rate=   8.867 | A 14.2033 B 14.1900 C 14.4612 b/s | C/A 1.0182 B/C 0.9812 | H0 A 13.7692 B 13.7710 C 14.1114 | sumC 0.99988 |eA|>=L 525 rt=OK
+PU K001/N15_M07_F04      r=0.4  itoh=N maxdk=  83544 folds=  2888 rate=  24.067 | A 14.5216 B 14.4672 C 14.7415 b/s | C/A 1.0151 B/C 0.9814 | H0 A 14.0407 B 14.0348 C 14.3498 | sumC 0.99982 |eA|>=L 1412 rt=OK
+PU K001/N15_M07_F04      r=0.33 itoh=N maxdk= 101265 folds=  5064 rate=  42.200 | A 14.8170 B 14.7064 C 14.9487 b/s | C/A 1.0089 B/C 0.9838 | H0 A 14.2674 B 14.2477 C 14.5383 | sumC 0.99982 |eA|>=L 2510 rt=OK
+PU K001/N15_M07_F04      r=0.25 itoh=N maxdk= 133670 folds=  9540 rate=  79.501 | A 15.2033 B 14.9851 C 15.1811 b/s | C/A 0.9985 B/C 0.9871 | H0 A 14.5867 B 14.5210 C 14.7660 | sumC 0.99994 |eA|>=L 4719 rt=OK
+PU KA04/N15_M07_F10      r=0.8  itoh=Y maxdk=  28339 folds=    50 rate=   0.417 | A 13.1002 B 13.1896 C 13.1008 b/s | C/A 1.0000 B/C 1.0068 | H0 A 12.9589 B 13.0321 C 12.9589 | sumC 0.73206 |eA|>=L 0 rt=OK
+PU KA04/N15_M07_F10      r=0.6  itoh=N maxdk=  37785 folds=   508 rate=   4.233 | A 13.4998 B 13.9641 C 13.8313 b/s | C/A 1.0246 B/C 1.0096 | H0 A 13.3360 B 13.6942 C 13.6279 | sumC 0.99469 |eA|>=L 0 rt=OK
+PU KA04/N15_M07_F10      r=0.5  itoh=N maxdk=  45342 folds=  1214 rate=  10.117 | A 13.7672 B 14.3952 C 14.0952 b/s | C/A 1.0238 B/C 1.0213 | H0 A 13.5716 B 14.0668 C 13.8619 | sumC 0.99255 |eA|>=L 0 rt=OK
+PU KA04/N15_M07_F10      r=0.4  itoh=N maxdk=  56678 folds=  2668 rate=  22.234 | A 14.1002 B 14.8857 C 14.4262 b/s | C/A 1.0231 B/C 1.0319 | H0 A 13.8527 B 14.4629 C 14.1555 | sumC 0.99902 |eA|>=L 12 rt=OK
+PU KA04/N15_M07_F10      r=0.33 itoh=N maxdk=  68700 folds=  4352 rate=  36.267 | A 14.3680 B 15.2276 C 14.7271 b/s | C/A 1.0250 B/C 1.0340 | H0 A 14.0888 B 14.7593 C 14.4061 | sumC 0.99921 |eA|>=L 70 rt=OK
+PU KA04/N15_M07_F10      r=0.25 itoh=N maxdk=  90684 folds=  8140 rate=  67.834 | A 14.7670 B 15.6967 C 15.1469 b/s | C/A 1.0257 B/C 1.0363 | H0 A 14.4207 B 15.1357 C 14.7514 | sumC 0.99994 |eA|>=L 500 rt=OK
+PU KA04/N09_M07_F10      r=0.8  itoh=Y maxdk=  23327 folds=    48 rate=   0.400 | A 13.1248 B 13.1898 C 13.1253 b/s | C/A 1.0000 B/C 1.0049 | H0 A 12.9621 B 13.0173 C 12.9621 | sumC 0.79767 |eA|>=L 0 rt=OK
+PU KA04/N09_M07_F10      r=0.6  itoh=Y maxdk=  31103 folds=   274 rate=   2.283 | A 13.5379 B 13.6988 C 13.5384 b/s | C/A 1.0000 B/C 1.0118 | H0 A 13.3365 B 13.4631 C 13.3365 | sumC 0.79767 |eA|>=L 0 rt=OK
+PU KA04/N09_M07_F10      r=0.5  itoh=N maxdk=  37324 folds=   572 rate=   4.767 | A 13.8013 B 14.0283 C 13.9244 b/s | C/A 1.0089 B/C 1.0075 | H0 A 13.5702 B 13.7360 C 13.6876 | sumC 0.99725 |eA|>=L 6 rt=OK
+PU KA04/N09_M07_F10      r=0.4  itoh=N maxdk=  46655 folds=  1254 rate=  10.450 | A 14.1248 B 14.4072 C 14.2369 b/s | C/A 1.0079 B/C 1.0120 | H0 A 13.8511 B 14.0627 C 13.9594 | sumC 0.99756 |eA|>=L 87 rt=OK
+PU KA04/N09_M07_F10      r=0.33 itoh=N maxdk=  56551 folds=  2202 rate=  18.350 | A 14.4016 B 14.7334 C 14.5018 b/s | C/A 1.0070 B/C 1.0160 | H0 A 14.0685 B 14.3384 C 13.9685 | sumC 0.99994 |eA|>=L 318 rt=OK
+PU KA04/N09_M07_F10      r=0.25 itoh=N maxdk=  74648 folds=  4285 rate=  35.709 | A 14.8013 B 15.1637 C 14.8653 b/s | C/A 1.0043 B/C 1.0201 | H0 A 14.4172 B 14.7007 C 14.5013 | sumC 0.99982 |eA|>=L 1150 rt=OK
+PU KA04/N15_M01_F10      r=0.8  itoh=Y maxdk=  26174 folds=    38 rate=   0.317 | A 12.9551 B 13.0149 C 12.9556 b/s | C/A 1.0000 B/C 1.0046 | H0 A 12.8509 B 12.8954 C 12.8509 | sumC 0.68445 |eA|>=L 0 rt=OK
+PU KA04/N15_M01_F10      r=0.6  itoh=N maxdk=  34899 folds=   554 rate=   4.617 | A 13.3708 B 13.8648 C 13.5462 b/s | C/A 1.0131 B/C 1.0235 | H0 A 13.2291 B 13.6221 C 13.4248 | sumC 0.88635 |eA|>=L 0 rt=OK
+PU KA04/N15_M01_F10      r=0.5  itoh=N maxdk=  41879 folds=  1214 rate=  10.117 | A 13.6314 B 14.2804 C 13.9739 b/s | C/A 1.0251 B/C 1.0219 | H0 A 13.4643 B 13.9853 C 13.7744 | sumC 0.99811 |eA|>=L 0 rt=OK
+PU KA04/N15_M01_F10      r=0.4  itoh=N maxdk=  52348 folds=  2516 rate=  20.967 | A 13.9551 B 14.7207 C 14.3186 b/s | C/A 1.0260 B/C 1.0281 | H0 A 13.7462 B 14.3610 C 14.0697 | sumC 0.99988 |eA|>=L 3 rt=OK
+PU KA04/N15_M01_F10      r=0.33 itoh=N maxdk=  63453 folds=  3958 rate=  32.984 | A 14.2353 B 15.0488 C 14.6308 b/s | C/A 1.0278 B/C 1.0286 | H0 A 13.9832 B 14.6355 C 14.3409 | sumC 0.99994 |eA|>=L 33 rt=OK
+PU KA04/N15_M01_F10      r=0.25 itoh=N maxdk=  83758 folds=  6893 rate=  57.442 | A 14.6314 B 15.4684 C 15.0308 b/s | C/A 1.0273 B/C 1.0291 | H0 A 14.3167 B 14.9874 C 14.6730 | sumC 0.99933 |eA|>=L 403 rt=OK
+PU KA04/N15_M07_F04      r=0.8  itoh=Y maxdk=  28289 folds=    46 rate=   0.383 | A 13.4672 B 13.5026 C 13.4677 b/s | C/A 1.0000 B/C 1.0026 | H0 A 13.3148 B 13.3380 C 13.3148 | sumC 0.68561 |eA|>=L 0 rt=OK
+PU KA04/N15_M07_F04      r=0.6  itoh=N maxdk=  37719 folds=   790 rate=   6.583 | A 13.8873 B 14.2986 C 14.1840 b/s | C/A 1.0214 B/C 1.0081 | H0 A 13.6869 B 14.0000 C 13.9595 | sumC 0.96887 |eA|>=L 1 rt=OK
+PU KA04/N15_M07_F04      r=0.5  itoh=N maxdk=  45262 folds=  2014 rate=  16.783 | A 14.1517 B 14.7675 C 14.4630 b/s | C/A 1.0220 B/C 1.0211 | H0 A 13.9189 B 14.3924 C 14.2033 | sumC 0.99945 |eA|>=L 5 rt=OK
+PU KA04/N15_M07_F04      r=0.4  itoh=N maxdk=  56578 folds=  4208 rate=  35.067 | A 14.4672 B 15.2130 C 14.8021 b/s | C/A 1.0232 B/C 1.0278 | H0 A 14.1927 B 14.7608 C 14.4854 | sumC 0.99988 |eA|>=L 44 rt=OK
+PU KA04/N15_M07_F04      r=0.33 itoh=N maxdk=  68579 folds=  6720 rate=  56.000 | A 14.7446 B 15.5323 C 15.1011 b/s | C/A 1.0242 B/C 1.0286 | H0 A 14.4253 B 15.0298 C 14.7066 | sumC 1.00000 |eA|>=L 185 rt=OK
+PU KA04/N15_M07_F04      r=0.25 itoh=N maxdk=  90525 folds= 11949 rate=  99.576 | A 15.1517 B 15.9391 C 15.4793 b/s | C/A 1.0216 B/C 1.0297 | H0 A 14.7444 B 15.2394 C 15.0195 | sumC 1.00000 |eA|>=L 919 rt=OK
+PU KI04/N15_M07_F10      r=0.8  itoh=N maxdk=  38925 folds=    10 rate=   0.083 | A 13.6585 B 13.6589 C 13.7771 b/s | C/A 1.0087 B/C 0.9914 | H0 A 13.4371 B 13.4403 C 13.5457 | sumC 0.99823 |eA|>=L 1 rt=OK
+PU KI04/N15_M07_F10      r=0.6  itoh=N maxdk=  51900 folds=   108 rate=   0.900 | A 14.0663 B 14.0674 C 14.1792 b/s | C/A 1.0080 B/C 0.9921 | H0 A 13.8078 B 13.8119 C 13.9101 | sumC 0.99969 |eA|>=L 48 rt=OK
+PU KI04/N15_M07_F10      r=0.5  itoh=N maxdk=  62281 folds=   318 rate=   2.650 | A 14.3310 B 14.3376 C 14.4390 b/s | C/A 1.0075 B/C 0.9930 | H0 A 14.0377 B 14.0447 C 14.1348 | sumC 0.99982 |eA|>=L 127 rt=OK
+PU KI04/N15_M07_F10      r=0.4  itoh=N maxdk=  77851 folds=   870 rate=   7.250 | A 14.6585 B 14.6780 C 14.7459 b/s | C/A 1.0060 B/C 0.9954 | H0 A 14.3122 B 14.3277 C 14.3997 | sumC 0.99988 |eA|>=L 325 rt=OK
+PU KI04/N15_M07_F10      r=0.33 itoh=N maxdk=  94365 folds=  1838 rate=  15.317 | A 14.9329 B 14.9771 C 14.9971 b/s | C/A 1.0043 B/C 0.9987 | H0 A 14.5413 B 14.5764 C 14.6107 | sumC 0.99951 |eA|>=L 646 rt=OK
+PU KI04/N15_M07_F10      r=0.25 itoh=N maxdk= 124561 folds=  4915 rate=  40.959 | A 15.3309 B 15.4339 C 15.3451 b/s | C/A 1.0009 B/C 1.0058 | H0 A 14.8594 B 14.9422 C 14.9007 | sumC 0.99988 |eA|>=L 1613 rt=OK
+PU KI04/N09_M07_F10      r=0.8  itoh=N maxdk=  40193 folds=    12 rate=   0.100 | A 13.1348 B 13.1347 C 13.3132 b/s | C/A 1.0136 B/C 0.9866 | H0 A 12.9240 B 12.9240 C 13.1343 | sumC 0.99091 |eA|>=L 5 rt=OK
+PU KI04/N09_M07_F10      r=0.6  itoh=N maxdk=  53591 folds=    72 rate=   0.600 | A 13.5459 B 13.5441 C 13.7207 b/s | C/A 1.0129 B/C 0.9871 | H0 A 13.3022 B 13.3024 C 13.5047 | sumC 0.99939 |eA|>=L 37 rt=OK
+PU KI04/N09_M07_F10      r=0.5  itoh=N maxdk=  64309 folds=   260 rate=   2.167 | A 13.8097 B 13.8040 C 13.9804 b/s | C/A 1.0124 B/C 0.9874 | H0 A 13.5367 B 13.5354 C 13.7293 | sumC 0.99976 |eA|>=L 135 rt=OK
+PU KI04/N09_M07_F10      r=0.4  itoh=N maxdk=  80387 folds=   686 rate=   5.717 | A 14.1349 B 14.1164 C 14.2886 b/s | C/A 1.0109 B/C 0.9880 | H0 A 13.8177 B 13.8131 C 14.0087 | sumC 0.99933 |eA|>=L 337 rt=OK
+PU KI04/N09_M07_F10      r=0.33 itoh=N maxdk=  97438 folds=  1264 rate=  10.533 | A 14.4076 B 14.3697 C 14.5410 b/s | C/A 1.0093 B/C 0.9882 | H0 A 14.0591 B 14.0422 C 14.2328 | sumC 0.99982 |eA|>=L 625 rt=OK
+PU KI04/N09_M07_F10      r=0.25 itoh=N maxdk= 128618 folds=  2678 rate=  22.317 | A 14.8097 B 14.7345 C 14.8951 b/s | C/A 1.0058 B/C 0.9892 | H0 A 14.3904 B 14.3619 C 14.5390 | sumC 0.99976 |eA|>=L 1316 rt=OK
+PU KI04/N15_M01_F10      r=0.8  itoh=N maxdk=  40494 folds=    26 rate=   0.217 | A 13.7071 B 13.7102 C 13.8140 b/s | C/A 1.0078 B/C 0.9925 | H0 A 13.4929 B 13.4948 C 13.5851 | sumC 0.99841 |eA|>=L 11 rt=OK
+PU KI04/N15_M01_F10      r=0.6  itoh=N maxdk=  53992 folds=   222 rate=   1.850 | A 14.1185 B 14.1254 C 14.2056 b/s | C/A 1.0062 B/C 0.9944 | H0 A 13.8602 B 13.8668 C 13.9396 | sumC 0.99915 |eA|>=L 76 rt=OK
+PU KI04/N15_M01_F10      r=0.5  itoh=N maxdk=  64790 folds=   568 rate=   4.733 | A 14.3781 B 14.3988 C 14.4539 b/s | C/A 1.0053 B/C 0.9962 | H0 A 14.0892 B 14.1041 C 14.1589 | sumC 0.99957 |eA|>=L 193 rt=OK
+PU KI04/N15_M01_F10      r=0.4  itoh=N maxdk=  80988 folds=  1382 rate=  11.517 | A 14.7071 B 14.7485 C 14.7607 b/s | C/A 1.0036 B/C 0.9992 | H0 A 14.3582 B 14.3865 C 14.4171 | sumC 0.99982 |eA|>=L 503 rt=OK
+PU KI04/N15_M01_F10      r=0.33 itoh=N maxdk=  98168 folds=  2839 rate=  23.659 | A 14.9850 B 15.0656 C 15.0044 b/s | C/A 1.0013 B/C 1.0041 | H0 A 14.5836 B 14.6475 C 14.6208 | sumC 0.99994 |eA|>=L 950 rt=OK
+PU KI04/N15_M01_F10      r=0.25 itoh=N maxdk= 129581 folds=  6819 rate=  56.825 | A 15.3780 B 15.5340 C 15.3187 b/s | C/A 0.9961 B/C 1.0140 | H0 A 14.8995 B 15.0208 C 14.8955 | sumC 0.99994 |eA|>=L 2282 rt=OK
+PU KI04/N15_M07_F04      r=0.8  itoh=N maxdk=  39168 folds=     8 rate=   0.067 | A 13.6976 B 13.6980 C 13.8192 b/s | C/A 1.0089 B/C 0.9912 | H0 A 13.4668 B 13.4678 C 13.5854 | sumC 0.99811 |eA|>=L 3 rt=OK
+PU KI04/N15_M07_F04      r=0.6  itoh=N maxdk=  52225 folds=   162 rate=   1.350 | A 14.1021 B 14.1054 C 14.2211 b/s | C/A 1.0084 B/C 0.9919 | H0 A 13.8362 B 13.8389 C 13.9454 | sumC 0.99927 |eA|>=L 50 rt=OK
+PU KI04/N15_M07_F04      r=0.5  itoh=N maxdk=  62669 folds=   474 rate=   3.950 | A 14.3684 B 14.3743 C 14.4766 b/s | C/A 1.0075 B/C 0.9929 | H0 A 14.0645 B 14.0687 C 14.1636 | sumC 0.99976 |eA|>=L 182 rt=OK
+PU KI04/N15_M07_F04      r=0.4  itoh=N maxdk=  78336 folds=  1158 rate=   9.650 | A 14.6976 B 14.7020 C 14.7784 b/s | C/A 1.0055 B/C 0.9948 | H0 A 14.3369 B 14.3498 C 14.4243 | sumC 0.99951 |eA|>=L 473 rt=OK
+PU KI04/N15_M07_F04      r=0.33 itoh=N maxdk=  94953 folds=  2252 rate=  18.767 | A 14.9662 B 14.9768 C 15.0191 b/s | C/A 1.0035 B/C 0.9972 | H0 A 14.5637 B 14.5799 C 14.6336 | sumC 0.99969 |eA|>=L 924 rt=OK
+PU KI04/N15_M07_F04      r=0.25 itoh=N maxdk= 125338 folds=  5258 rate=  43.817 | A 15.3683 B 15.4046 C 15.3621 b/s | C/A 0.9996 B/C 1.0028 | H0 A 14.8827 B 14.9262 C 14.8247 | sumC 1.00000 |eA|>=L 2094 rt=OK
+
+round-trip (decode C == folded stream, bit-exact): 151/151 cells incl. positive control (+ 26 negative-control cells above)
+
+## Verdicts
+RUN INVALID: control failure(s): negative control
+H1 (Itoh cells, C <= 1.02*A on every cell): 33 cells; C/A min 1.0000 median 1.0000 max 1.0001 (CWRU 238@48k r=0.8) -> HELD
+H2 (fold rate >= 1.0/1000, B >= 1.1*C on every cell): 126 cells; B/C min 0.9039 (CWRU 130@12k r=0.8) median 1.0010 max 1.3678; below bar 97 -> FALSIFIED
+H3 (exploratory, Itoh-violating cells, median C/A <= 1.05): 117 cells; C/A min 0.9807 median 1.0231 max 1.2060; cells with C/A > 1.02: 66; cells with any |e_A|>=L: 88; C LPC sum range 0.88635..1.00000 -> HELD
+
+## Context (no verdict)
+all cells: C/A median 1.0160, B/A median 1.0077, A bits/sample 9.465..16.356 vs 16-bit folded word
+r=0.8 : itoh 11/25, median C/A 1.0087, median B/C 0.9914, median fold rate 0.283/1000
+r=0.6 : itoh  8/25, median C/A 1.0131, median B/C 0.9921, median fold rate 3.817/1000
+r=0.5 : itoh  7/25, median C/A 1.0167, median B/C 0.9930, median fold rate 8.867/1000
+r=0.4 : itoh  4/25, median C/A 1.0222, median B/C 0.9987, median fold rate 22.234/1000
+r=0.33: itoh  3/25, median C/A 1.0178, median B/C 1.0041, median fold rate 36.717/1000
+r=0.25: itoh  0/25, median C/A 1.0216, median B/C 1.0140, median fold rate 67.834/1000
+
+# wall 13.0 s, CPU 11.5 s

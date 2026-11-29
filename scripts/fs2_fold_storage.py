@@ -93,11 +93,15 @@ def main() -> int:
     neg_fail = 0
     for name, x in [("tone", tone), *recs]:
         c = fs2.eval_cell(name, x, NEG_RATIO, BITS)
-        ok = c.no_fold and c.payload_a == c.payload_b == c.payload_c and c.roundtrip
+        # Amendment B: C must equal A only where the Itoh condition holds; without
+        # side information C cannot tell a fast slew (|dk| >= L) from a fold.
+        c_ok = c.payload_c == c.payload_a if c.itoh else True
+        ok = c.no_fold and c.payload_a == c.payload_b and c_ok and c.roundtrip
         neg_fail += not ok
         print(
-            f"{name:24s} f==k {c.no_fold} payload A {c.payload_a} B {c.payload_b} "
-            f"C {c.payload_c} rt={'OK' if c.roundtrip else 'FAIL'} {'PASS' if ok else 'FAIL'}"
+            f"{name:24s} f==k {c.no_fold} itoh={'Y' if c.itoh else 'N'} maxdk={c.max_dk:7d} "
+            f"payload A {c.payload_a} B {c.payload_b} C {c.payload_c} C/A {c.c_over_a:.4f} "
+            f"rt={'OK' if c.roundtrip else 'FAIL'} {'PASS' if ok else 'FAIL'}"
         )
     print(f"negative control: {len(recs) + 1 - neg_fail}/{len(recs) + 1} PASS")
     if neg_fail:
