@@ -1,7 +1,7 @@
 # Folding-math scout: folding, vectors and origami-like transforms for compression and recovery
 
-Date: 2026-11-03; second pass 2026-11-05  
-Owner: FoldAudio maintainers  
+Date: 2026-11-03; second pass 2026-11-05; FS-2 2026-11-29  
+Owner: FoldCrypt project  
 Status: research watch, running alongside FoldAudio. **Not a pivot.** FoldAudio and ShockDAQ stay the product and science direction (NOTES #10). FS-1 (2026-11-04) closed QTT-as-predictor for vibration; this watch continues only for ideas that are not QTT-as-predictor.  
 Bar: an idea scores **BIG** only if it could plausibly beat ordinary compressors (xz / zstd / gzip at max level, *and* a fair quantized baseline) on structured data we actually hold, with recovery we can measure. Being elegant is not enough.
 
@@ -13,6 +13,7 @@ Bar: an idea scores **BIG** only if it could plausibly beat ordinary compressors
 - **What already exists.** The closest real math was the **quantized tensor train (QTT)**. You reshape a list of 2^d numbers into a d-fold stack of 2×2 "creases", then keep only the few patterns that matter. Mathematicians have used it since 2009–2011 to shrink smooth functions and physics problems. It is **well known in numerical maths**, so it is not ours to claim. Other folding ideas (origami fold-and-cut, folding a 3D mesh flat onto a square image, hashing that "folds" a long vector onto a short one) are real and published, but none gives a compression lever for our data.
 - **FS-1 (done 2026-11-04).** The hybrid "fold the tones, zip the noise" test **failed** on seven pinned CWRU records: 0/7 wins against a fair predictor baseline. QTT was acting as a weak predictor; an ordinary order-2 linear predictor does the same job better. That closes QTT-as-predictor for vibration with a receipt.
 - **Second pass today (2026-11-05, docs only).** Aimed at the imprint / irregular→square ask that the first table under-covered. Found recent physical origami that packs a shell into a small folded state and unfolds it, plus craft encodings and irregular-*tensor* (not geometric) compressors. None transfer to beating zip on 1D vibration. No new MID, no smoke probe.
+- **FS-2 (done 2026-11-29).** Storing a folding front end's samples losslessly costs the same as storing the unfolded signal when the slew condition holds (33 cells, at most 0.01 % more). Where the slew condition fails, the folded stream costs a median 2.3 % more. Naive coding of the folded stream was predicted to cost at least 10 % more than wrap-aware coding; that failed on 97 of 126 cells, because on most records the prediction residual is already large compared with the fold step. Balrogg (Ogg Vorbis/Opus recompression) parked: it works on lossy codec bitstreams, not on raw or folded samples.
 - **Verdict.** Still nothing BIG. Watch stays open at low cadence for non-QTT-as-predictor folding math only.
 - **No crypto claims.** Nothing here is encryption or security. Folding is compression / geometry math only.
 
@@ -20,7 +21,7 @@ Bar: an idea scores **BIG** only if it could plausibly beat ordinary compressors
 
 ## Abstract
 
-We surveyed published mathematics that compresses or recovers data by folding, reshaping, or origami-like transforms. The aim was an idea that could beat general-purpose compressors on the structured, real-valued sensor data FoldCrypt already holds (CWRU 48 kHz, Paderborn 64 kHz vibration). Eleven candidates were scored BIG/MID/NO on 2026-11-03. The strongest was quantized tensor-train (QTT) folding (Khoromskij 2011; Oseledets 2011). An exploratory smoke probe found plain QTT 7.2–12.2× larger than fair quantized + xz/bz2 on two CWRU records. The pre-registered hybrid FS-1 ran on 2026-11-04 and **falsified** H1 (0/7 CWRU wins at ≤ 0.95× vs an LPC2 predictor baseline; median ratio 1.021; F1–F3 all fire). QTT-as-predictor compression is closed for vibration of this kind. A second, light pass on 2026-11-05 targeted the imprint / irregular→square ask and non-QTT folding compression for 1D sensor data (2024–2026). Five further candidates were scored; all **NO**. No new MID earned a smoke probe. The watch continues at low cadence for ideas that are not QTT-as-predictor.
+We surveyed published mathematics that compresses or recovers data by folding, reshaping, or origami-like transforms. The aim was an idea that could beat general-purpose compressors on the structured, real-valued sensor data FoldCrypt already holds (CWRU 48 kHz, Paderborn 64 kHz vibration). Eleven candidates were scored BIG/MID/NO on 2026-11-03. The strongest was quantized tensor-train (QTT) folding (Khoromskij 2011; Oseledets 2011). An exploratory smoke probe found plain QTT 7.2–12.2× larger than fair quantized + xz/bz2 on two CWRU records. The pre-registered hybrid FS-1 ran on 2026-11-04 and **falsified** H1 (0/7 CWRU wins at ≤ 0.95× vs an LPC2 predictor baseline; median ratio 1.021; F1–F3 all fire). QTT-as-predictor compression is closed for vibration of this kind. A second, light pass on 2026-11-05 targeted the imprint / irregular→square request and non-QTT folding compression for 1D sensor data (2024–2026). Five further candidates were scored; all **NO**. No new MID earned a smoke probe. The watch continues at low cadence for ideas that are not QTT-as-predictor. FS-2 (2026-11-29, §4c) measured the lossless storage cost of a folding front end's integer samples on the same 25 pinned records: with a wrap-aware predictor the folded stream costs the same as the unfolded signal where the slew condition holds (C/A ≤ 1.0001 on 33 cells) and a median 2.3 % more where it fails; the pre-registered fold penalty for naive coding (≥ 10 %) was falsified.
 
 ## 1. Problem statement
 
@@ -99,7 +100,7 @@ Cells are QTT bytes ÷ best-baseline bytes (< 1 means QTT wins). Caveats, both o
 - F2: hybrid wins only because the baseline lacks the order-2 predictor (wins vanish against the predictor baseline).
 - F3: the median hybrid/baseline ratio across the 7 records is ≥ 1.00.
 
-**Budget.** Single CPU, < 15 min total, no GPU (not needed for this size). Script in `scripts/`, log in `artifacts/folding-scout/`, prereg file committed before the first run.
+**Budget.** Single CPU, < 15 min total, no GPU (not needed at this size). Script in `scripts/`, log in `artifacts/folding-scout/`, prereg file committed before the first run.
 
 **Expected outcome (stated now).** The probe suggests FAIL: the structured part of a bearing record (shaft and bearing-defect harmonics) is a small share of its energy. A FAIL is still a useful receipt. It would close "folding beats zip" for this data class with numbers instead of opinion.
 
@@ -124,6 +125,49 @@ Code `foldcrypt/fs1.py` (encoder and decoder; every byte count is the length of 
 Errors matched: baseline relative error 2.97–3.01·10⁻³, hybrid 2.96–2.97·10⁻³ (hybrid slightly *more* accurate, inside the ±2 % window). Wins at ≤ 0.95×: **0/7** against the predictor baseline, 6/7 against the baseline without a predictor. Median ratio **1.021**. F1, F2 and F3 all fire.
 
 Reading: the low-rank QTT part acts as a crude predictor. It beats plain quantize + zip, but an ordinary order-2 linear predictor with 8 bytes of coefficients does the same job better. Records 97 and 213 come in 3–4 % under the baseline, which is short of the 5 % bar and is not claimed. Secondary Paderborn KA04 `_1` (64 kHz, not counted): 1.005–1.038, no win. Per §4, the "folding beats zip" line is **closed for vibration records of this kind** with this receipt. The watch continues only for ideas that are not QTT-as-predictor.
+
+## 4c. FS-2 result (run 2026-11-29): storage cost of the fold domain
+
+**Question.** A modulo-folding front end stores folded integer samples. What does lossless coding of that stream cost compared with coding the original, wider-range quantized signal at the same step size?
+
+**Method** (pre-registered in `artifacts/folding-scout/prereg-2026-11-29-fs2.md`, commit b1500f8, before any measured-data number). Code `foldcrypt/fs2.py`, run script `scripts/fs2_fold_storage.py`, tests `tests/test_fs2.py`, log `artifacts/folding-scout/fs2-2026-11-29.log` (11.7 s CPU).
+
+- Data: the 13 pinned CWRU records (7 at 48 kHz, 6 at 12 kHz) and the 12 Paderborn records of the gate sweep (K001, KA04, KI04 × 4 conditions, 64 kHz); first 120 000 samples of each; fold ratios r = λ / peak ∈ {0.8, 0.6, 0.5, 0.4, 0.33, 0.25} (`realdata.RATIOS`, the overload settings of the CWRU and Paderborn sweeps). 150 cells.
+- Front end: 16-bit folded word on [−λ, λ), step q = λ / 2^15, half fold step L = 32 768 codes; original codes k = round(x / q); folded codes f = ((k + L) mod 2L) − L (ideal integer fold).
+- Coders, all with the FS-1 order-2 linear predictor (Q14 coefficients): **A** codes k; **B** codes f directly; **C** codes f with a running unwrap of the history and a residual wrapped into [−L, L). C's decoder reproduces f bit-exactly.
+- Cost: block-adaptive Rice code (256-residual blocks, 5-bit parameter, verbatim escape) plus fixed header bits (192 for A and B, 256 for C), in bits per sample. Zero-order entropy is logged as a secondary figure only.
+
+**First run INVALID** (`fs2-2026-11-29-first.log`). The negative control (λ = 1.25 × peak, no folding) required identical A, B and C payloads. A and B were identical on all 26 signals, but C was larger on the six 12 kHz CWRU records (C/A 1.0557–1.1351). Cause: those records have single-sample steps of at least L codes even at λ = 1.25 × peak (max step 33 088–39 046 codes), so C, which sees only f, unwraps fast slews as folds. This is a property of coder C, not a code defect. Amendment B (commit fcd8b0b, before the re-run) restricts the C part of the negative control to signals where the Itoh condition holds; H1–H3 and all other rules are unchanged, and the H1–H3 numbers are identical in both logs.
+
+**Valid run.** Controls: positive (50 Hz tone, r = 0.25) |C/A − 1| = 0.00005, PASS; negative 26/26 PASS; C round trip bit-exact on 151/151 cells plus 26 negative-control cells.
+
+| Hypothesis (bar fixed in the prereg) | Cells | Result | Verdict |
+|---|---|---|---|
+| H1: C ≤ 1.02 × A on every cell where the Itoh condition holds | 33 | C/A 1.0000–1.0001 (median 1.0000) | **HELD** |
+| H2: B ≥ 1.10 × C on every cell with ≥ 1 fold per 1000 samples | 126 | B/C 0.9039–1.3678 (median 1.0010); 97 cells below the bar | **FALSIFIED** |
+| H3 (exploratory): median C/A ≤ 1.05 on Itoh-violating cells | 117 | C/A 0.9807–1.2060 (median 1.0231); 66 cells above 1.02 | **HELD** (exploratory) |
+
+Per data set (post hoc, labelled as such in the log; median bits/sample):
+
+| Data set | Cells (Itoh holds) | A | B | C | C/A | B/C | H2 cells with B/C ≥ 1.10 |
+|---|---|---|---|---|---|---|---|
+| CWRU 48 kHz | 42 (28) | 11.925 | 14.486 | 12.276 | 1.0001 | 1.1452 | 29/37 |
+| CWRU 12 kHz | 36 (0) | 14.591 | 14.739 | 15.532 | 1.0529 | 0.9553 | 0/32 |
+| Paderborn 64 kHz | 72 (5) | 14.143 | 14.354 | 14.433 | 1.0117 | 0.9930 | 0/57 |
+
+**Reading.**
+- Where the Itoh condition holds, storing the folded stream with the modular coder costs the same as storing the unfolded signal; the only difference is the 64-bit header. Folding neither saves nor costs storage in that regime.
+- H2 failed because the fold penalty of naive coding depends on how large the prediction residual already is relative to L. On the 48 kHz CWRU records the residual is small and each fold is an outlier (B median 14.5 % above C). On the 12 kHz CWRU and 64 kHz Paderborn records the LPC2 residual is already comparable to L at this resolution, so a fold adds little; on 12 kHz CWRU, B is cheaper than C (median B/C 0.9553) because C pays for mistaken unwraps.
+- Where the Itoh condition fails, C is a median 2.3 % above A (up to 20.6 %, CWRU 135 at r = 0.25). C's fitted predictor coefficient sum ranged 0.88635–1.00000; a sum below 1 turns each mistaken 2L unwrap offset into a residual bias.
+- Across all cells A costs 9.465–16.356 bits/sample. For broadband records at this resolution, lossless coding of either domain gains little over storing the raw 16-bit folded word.
+
+**Limitations.** Single predictor (LPC2) and a single Rice block size; a higher-order predictor or a context-mixing coder could change the ratios. The fold is ideal and in software on in-range recordings; fold-step gain error and threshold noise are out of scope. The step size is tied to λ (16-bit folded word), which for small r is finer than the recordings' own resolution. One negative-control rule was amended after it failed (disclosed above). Lossless only.
+
+### 4d. Balrogg (arXiv:2611.32641) from the FoldAudio angle: PARK
+
+Szewczyk, "Lossless Re-Encoding of Vorbis and Opus Audio Files" (arXiv:2611.32641, code github.com/iczelia/balrogg, GPL-3.0; abstract and introduction opened 2026-11-29, code not run). Balrogg parses Ogg Vorbis and Ogg Opus packets up to the entropy-coding stage and re-codes the symbols with adaptive context-mixing models; the abstract reports 16.2 % (Vorbis music), 10.6 % (Vorbis speech) and 5.4 % (Opus speech) size reduction, with the original file restored bit-exactly.
+
+Verdict **PARK**. Balrogg recompresses lossy codec bitstreams. FoldAudio produces raw PCM or folded integer samples, and the fold relies on bit-exact integers, which a lossy codec would destroy. There is no shared stage to apply it to. The licence (GPL-3.0) also prevents reusing its code in this MIT repository; only the ideas are usable. Reopen if (a) folded or recovered audio is ever distributed as Vorbis/Opus files, or (b) the FS-2 coder C is upgraded from Rice to an adaptive context model for the wrapped residual, where Balrogg's prior-seeded adaptive models are a relevant design reference.
 
 ## 5. Second pass: imprint / irregular→square (2026-11-05)
 
@@ -164,9 +208,9 @@ Nothing new scored BIG or MID. No smoke probe. QTT-as-predictor stays closed (FS
 - Search coverage is limited to what WebSearch surfaced plus papers referenced by opened papers. Absence of a vibration-specific QTT-vs-zstd benchmark, or of a 2024–2026 non-QTT folding compressor for 1D vibration/audio, in my results does not prove none exists.
 - The smoke probe uses 2 real records and stdlib coders only (no zstd). It is exploratory, and its numbers must not be quoted as a result.
 - QTT was tried only in natural (time-major) bit order. Other bit orders, or a short-time transform before folding, are not covered by the probe. FS-1 does not cover them either unless amended before running.
-- Lossy compression only. Lossless compression of float64 sensor bytes is a different bar and was not scored.
+- FS-1 and the smoke probe are lossy. FS-2 is lossless on integer codes at a fixed step; lossless compression of float64 sensor bytes was not scored.
 - Nothing here is cryptography. "Folding" in this memo carries no secrecy or integrity claim.
-- Whitepaper numbers are unchanged; this memo adds no table to `docs/foldaudio-whitepaper.md`.
+- FS-2 is summarized in `docs/foldaudio-whitepaper.md` §9.5 (v1.27); the other results in this memo add no table to the whitepaper.
 
 ## 7. References
 
