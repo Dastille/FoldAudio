@@ -1,5 +1,5 @@
 # FS-1 hybrid QTT vs fair quantized baseline (PRE-REGISTERED)
-# prereg: docs/folding-math-scout.md §4 + artifacts/folding-scout/prereg-2026-11-04-fs1.md (f5a30b0)
+# prereg: docs/folding-math-scout.md §4 + artifacts/folding-scout/prereg-2026-11-04-fs1.md (c2a52dd)
 # 2026-11-04 08:58 EST; python 3.13.5; numpy 2.5.4; zstandard 0.25.0, libzstd 1.5.7
 # N = 2**17; eps = 0.003; win if hybrid <= 0.95 x baseline
 

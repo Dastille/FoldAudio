@@ -1,4 +1,4 @@
-# run 2026-11-03 08:58:10 EST commit 5a5d9f0 python Python 3.13.5 numpy 2.5.4
+# run 2026-11-03 08:58:10 EST commit 0172053 python Python 3.13.5 numpy 2.5.4
 # folding-math scout smoke probe, EXPLORATORY (not the pre-registered test)
 # N = 2**17 = 131072 samples per signal; raw int32 = 524288 bytes; seed 20261103
 signal | eps | base rel | base best (bytes) | QTT rel | QTT max rank | QTT params | QTT xz bytes | QTT/base

@@ -1,7 +1,7 @@
 """FS-1: pre-registered hybrid-QTT compression test (2026-11-04).
 
 Prereg: docs/folding-math-scout.md §4 and
-artifacts/folding-scout/prereg-2026-11-04-fs1.md (commit f5a30b0, before any
+artifacts/folding-scout/prereg-2026-11-04-fs1.md (commit c2a52dd, before any
 FS-1 number). CPU only. Reads the SHA-256-pinned CWRU and Paderborn caches;
 never downloads.
 
@@ -63,7 +63,7 @@ def main() -> None:
     t_start = time.time()
     print("# FS-1 hybrid QTT vs fair quantized baseline (PRE-REGISTERED)")
     print(
-        "# prereg: docs/folding-math-scout.md §4 + artifacts/folding-scout/prereg-2026-11-04-fs1.md (f5a30b0)"
+        "# prereg: docs/folding-math-scout.md §4 + artifacts/folding-scout/prereg-2026-11-04-fs1.md (c2a52dd)"
     )
     print(
         f"# {time.strftime('%Y-%m-%d %H:%M %Z')}; python {platform.python_version()}; numpy {np.__version__}; {fs1.zstd_version()}"
