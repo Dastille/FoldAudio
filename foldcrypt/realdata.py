@@ -1,6 +1,6 @@
 """ShockDAQ on real bearing-fault vibration recordings (CWRU Bearing Data Center).
 
-Purpose (NOTES #3/#9, 2026-10-14 weekday slice): every earlier ShockDAQ number
+Purpose (NOTES #3/#9, 2026-10-14): every earlier ShockDAQ number
 came from synthetic generators. This module runs the same fold → blind unwrap →
 self-check chain on public, measured accelerometer records from the Case Western
 Reserve University (CWRU) Bearing Data Center, so the recovery condition is
@@ -376,7 +376,7 @@ def write_report(sweep: dict, path: Path | str) -> None:
 
 # ---------------------------------------------------------------------------
 # Non-ideal front end + firmware fallback on the measured records (NOTES #8c,
-# 2026-10-19 weekday slice).
+# 2026-10-19).
 #
 # Question: does recover_or_clip stay honest on measured data when the fold
 # front end is non-ideal (failmap.default_nonideal_configs)? "Honest" means:
