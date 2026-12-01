@@ -1,6 +1,6 @@
 # New-bearing test of the ripple-depth lead: predict the phase label from 100 Hz ripple depth before computing phase (pre-registered 2026-11-16)
 
-Weekday slice 2026-11-16, NOTES #8k, whitepaper v1.24 Table 25 / Limitation 12 ("for a
+Study 2026-11-16, NOTES #8k, whitepaper v1.24 Table 25 / Limitation 12 ("for a
 bearing-level claim, predict the label of a new bearing from its ripple depth before computing
 its phase"). **Exploratory** (three bearings). This file and the 60 new SHA-256 pins are
 committed before any ripple-depth, spike, reference or phase number is computed on the new
