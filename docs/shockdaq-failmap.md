@@ -1,6 +1,6 @@
 # ShockDAQ fail map — where fold breaks, and whether it tells you
 
-Slice: 2026-10-07 weekday (NOTES #1). Code: `foldcrypt/failmap.py`. Run:
+Study: 2026-10-07 (NOTES #1). Code: `foldcrypt/failmap.py`. Run:
 `python -m foldcrypt shockdaq-failmap` → `artifacts/shockdaq/failmap.json`, `failmap.svg`.
 
 ## Plain-language result
@@ -95,7 +95,7 @@ failures at every depth; the plain rule matches 275/275 overloaded cells from
 275/280 at 3 bits"; that does not reproduce and is corrected here. Quantizer is the ideal
 mid-riser in `modulo.py`, no ADC nonlinearity, no thermal/clock noise.
 
-## Non-ideal front end (2026-10-11 Sunday hard push, NOTES #6)
+## Non-ideal front end (2026-10-11, NOTES #6)
 
 Question: with sensor noise and a sloppy modulo-ADC, does the slew rule still
 predict failure, and do failures still announce themselves? Run
@@ -165,7 +165,7 @@ Full all-cell table in the CLI output; the overloaded-only table is printed by
    current blind flags.
 3. Still no real IEPE capture; λ = 5 V and every number above is synthetic.
 
-## Front-end calibration — fold-step gain + INL (2026-10-12 weekday slice)
+## Front-end calibration — fold-step gain + INL (2026-10-12)
 
 `python -m foldcrypt shockdaq-calibrate` (`foldcrypt/calibrate.py`, artifact
 `artifacts/shockdaq/calibration.json`). Closes NOTES #7: the unflagged accuracy
@@ -232,7 +232,7 @@ clipped value); else RAIL set → "overload peak, bounded accuracy" (unwrap held
 some peak samples clipped at the rail); else overload → "recovered".
 
 
-## Noise-aware slew rule + UNREC fallback (2026-10-15 weekday slice, NOTES #8)
+## Noise-aware slew rule + UNREC fallback (2026-10-15, NOTES #8)
 
 ### A. Noise-aware slew rule
 
@@ -316,7 +316,7 @@ an `untrusted` sample mask, and `peak_V` plus `peak_is_lower_bound`.
 Synthetic only; λ = 5 V is still an assumption, not an OEM part.
 
 
-## Combined derate + noise rule + blind σ (2026-10-16 weekday slice, NOTES #8b)
+## Combined derate + noise rule + blind σ (2026-10-16, NOTES #8b)
 
 `failmap.combined_slew_ok(max_dx, lam, sigma, *, gain_err, thresh_err, offset, inl, k=NOISE_K)` /
 `failmap.combined_slew_threshold(...)`:
