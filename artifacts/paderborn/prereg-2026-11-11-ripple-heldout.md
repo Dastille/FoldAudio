@@ -1,6 +1,6 @@
 # Does 100 Hz ripple depth separate scatter from lock bearings on held-out records? (pre-registered 2026-11-11)
 
-Weekday slice 2026-11-11 (soft freeze, light), NOTES #8k optional step "pre-register ripple
+Study 2026-11-11 (soft freeze, light), NOTES #8k optional step "pre-register ripple
 depth on held-out N15_M01 records". **Exploratory** (6 bearings). Written and committed, with
 the 40 new SHA-256 pins, before any ripple-depth number was computed on a held-out record.
 

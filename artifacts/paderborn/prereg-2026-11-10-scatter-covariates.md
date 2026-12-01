@@ -1,6 +1,6 @@
 # What separates N15_M01 phase-scatter bearings from lock bearings? (pre-registered 2026-11-10)
 
-Weekday slice 2026-11-10 (soft freeze, light), NOTES #8k optional step "what separates
+Study 2026-11-10 (soft freeze, light), NOTES #8k optional step "what separates
 scatter from lock bearings". **Explicitly exploratory.** Written and committed before any
 covariate number below was computed on any record.
 
