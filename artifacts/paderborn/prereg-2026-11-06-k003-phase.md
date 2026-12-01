@@ -6,8 +6,7 @@ records below. The 20 new records (`K003`, conditions N15_M01_F10 and N09_M07_F1
 `08b61792e1058dc47dd21071666bca2c`) and SHA-256-pinned in `foldcrypt/paderborn.py`
 (`K003_PHASE_MEASUREMENTS`, `K003_PHASE_CONDITIONS`, `EXTRA_BEARINGS["K003"]`) in the same
 commit as this file. K003 has not been used in any prior FoldCrypt / ShockDAQ analysis. CPU
-only. (Extraction used the 7-Zip 24.09 `7zz` binary because `unar` is not installable in
-this environment; the SHA-256 pins are the integrity check, independent of the extractor.)
+only. (Extraction used the 7-Zip 24.09 `7zz` binary; the SHA-256 pins are the integrity check, independent of the extractor.)
 
 ## Why
 

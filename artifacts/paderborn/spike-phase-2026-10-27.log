@@ -1,5 +1,5 @@
-# code commit ab60a9f, run 2026-10-27 09:03 EDT
-# prereg artifacts/paderborn/prereg-2026-10-27-phase.md (commit de4d54f)
+# code commit ae77da5, run 2026-10-27 09:03 EDT
+# prereg artifacts/paderborn/prereg-2026-10-27-phase.md (commit a81628c)
 # reference: phase of 95-105 Hz zero-phase band-pass of |i_s| (Clarke of
 #   phase_current_1/2, means removed); 0 deg = ripple maximum
 # seed 20261027, null draws 2000, alpha 0.001

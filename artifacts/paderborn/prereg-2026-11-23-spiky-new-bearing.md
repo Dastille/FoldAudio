@@ -1,6 +1,6 @@
 # Second new-bearing test of the ripple-depth lead, with a spike-count eligibility screen (pre-registered 2026-11-23)
 
-Weekday slice 2026-11-23, NOTES #8k, whitepaper v1.25 Table 26 / Limitation 12. The 2026-11-16
+Study 2026-11-23, NOTES #8k, whitepaper v1.25 Table 26 / Limitation 12. The 2026-11-16
 test (`prereg-2026-11-16-new-bearing.md`) was UNTESTABLE: all three bearings were predicted LOCK,
 and two of them (KA01, KI01) had no N15_M01 record with ≥ 10 spikes, so only KA05 could be
 labelled. The whitepaper states the next test needs bearings that are spiky at N15_M01. This

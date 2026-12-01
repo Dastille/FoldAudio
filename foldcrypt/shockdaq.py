@@ -1,6 +1,6 @@
 """ShockDAQ v0 — fold-vs-hard-clip demo for IEPE / vibration DAQ waveforms.
 
-COMPANY BET (2026-10-04 Sunday hard push): fold firmware inside IEPE/vibration
+COMPANY BET (2026-10-04): fold firmware inside IEPE/vibration
 DAQ front-ends. Silent soft-clip corrupts acceptance tests; fold recovers peaks.
 
 ASSUMPTIONS (named — keep honest):

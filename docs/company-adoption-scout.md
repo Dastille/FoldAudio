@@ -97,6 +97,6 @@ If the industry already priced the pain away with dual-range sensors or huge ful
 
 **ShockDAQ (IEPE/DAQ fold firmware)** — same math as FoldAudio, but the buyer is a company that already sells vibration boxes and already loses money/reputation when soft-clip silently corrupts acceptance tests. Pitch: *HDR vibration without a second channel.*
 
-First demo (weekday-slice sized): hard-clip vs fold on gearbox-style startup + impact synthetics; report peak error, spectral bias, and “would overload have flagged?”; one-pager aimed at a DAQ OEM, not consumers.
+First demo (small): hard-clip vs fold on gearbox-style startup + impact synthetics; report peak error, spectral bias, and “would overload have flagged?”; one-pager aimed at a DAQ OEM, not consumers.
 
 FoldAudio stays the public math receipt. QuakePeak/MineMotion is the vertical story once ShockDAQ numbers exist; GridFold only with an OEM partner.

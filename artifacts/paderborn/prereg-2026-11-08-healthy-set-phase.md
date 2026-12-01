@@ -1,6 +1,6 @@
 # N15_M01 phase scatter on the remaining healthy bearings K004–K006 (pre-registered 2026-11-08)
 
-Sunday hard push 2026-11-08, NOTES #8k optional (closes the healthy-bearing set).
+Study 2026-11-08, NOTES #8k optional (closes the healthy-bearing set).
 
 Written and committed before any spike, phase, reference or null number was computed on the
 records below. The 60 new records (`K004`, `K005`, `K006`; conditions N15_M01_F10 and
@@ -11,7 +11,7 @@ N09_M07_F10; measurements `_1`…`_10`) are extracted from the MD5-verified `K00
 (`EXTRA_BEARINGS`, `HEALTHY_SET_BEARINGS`, `HEALTHY_SET_MEASUREMENTS`,
 `HEALTHY_SET_CONDITIONS`) in the same commit as this file. K004, K005 and K006 have not been
 used in any prior FoldCrypt / ShockDAQ analysis. CPU only. Extraction with 7-Zip 24.09
-(`7zz`, via the new `pb.extractor()` fallback, since `unar` is still not installable); the
+(`7zz`, via the new `pb.extractor()` fallback); the
 SHA-256 pins are the integrity check, independent of the extractor.
 
 ## Why
