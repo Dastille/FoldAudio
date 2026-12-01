@@ -1,6 +1,6 @@
 """ShockDAQ front-end calibration (fold-step gain + INL) — close the unflagged-accuracy gap.
 
-NOTES slice #7 (2026-10-12 weekday slice). The 2026-10-11 non-ideal sweep found
+NOTES slice #7 (2026-10-12). The 2026-10-11 non-ideal sweep found
 that a fold-step gain mismatch g (front end subtracts 2λ(1+g) per wrap, recovery
 assumes 2λ) never causes a silent unwrap failure, but leaves a bounded,
 UNFLAGGED staircase error of 2λ·g per wrap crossed. Flags can't catch it; only

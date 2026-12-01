@@ -1,6 +1,6 @@
 # FoldAsync decision memo
 
-**Date:** 2026-10-01 (weekday slice)  
+**Date:** 2026-10-01  
 **Status:** **NO compose** — cite + watch only. No code.  
 **Primary stay:** WrapCancel / FoldDetect (arXiv:2609.11298).  
 **Complementary watch:** FoldAsync / CoSI-Fold (arXiv:2606.21012).

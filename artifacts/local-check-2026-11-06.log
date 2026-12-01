@@ -1,5 +1,5 @@
 # FoldCrypt local check (full), 2026-11-06 09:36 EST
-# code = 91bd2ac + uncommitted changes
+# code = c9a3393 + uncommitted changes
 # Python 3.13.5; numpy 2.5.4
 # scipy 1.18.1
 # ruff 0.17.1; pip-audit 2.10.1
