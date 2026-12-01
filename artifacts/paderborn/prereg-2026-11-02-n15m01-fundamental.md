@@ -6,7 +6,7 @@ from the MD5-verified cached `K002.rar` (Zenodo 15845309, MD5 `88631bc0081a64708
 SHA-256-pinned in `foldcrypt/paderborn.py` (`FUND_MEASUREMENTS`, `FUND_CONDITIONS`) in the same commit as this
 file. K002 `_1`…`_5` were probed on 2026-10-31d (spike counts, 16 kHz / 100 Hz vector strength, headroom) but
 never phase-referenced; `_6`…`_20` have not been looked at at all. CPU only. No further download.
-(Extraction used the 7-Zip 24.09 `7zz` binary because `unar` is not installable in this environment; the
+(Extraction used the 7-Zip 24.09 `7zz` binary; the
 SHA-256 pins are the integrity check, independent of the extractor.)
 
 ## Why (exploratory, on already-used K001 `_11`…`_20`)
