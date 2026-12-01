@@ -19,7 +19,7 @@ data that played no part in forming them:
 Measurements `_2`, `_3`, `_4`, `_5` of the same 12 cells (K001, KA04, KI04 × N15_M07_F10, N09_M07_F10,
 N15_M01_F10, N15_M07_F04) = 48 records. Measurement `_1` is excluded (it generated the hypotheses).
 Every method, band, threshold and seed is unchanged from `prereg-2026-10-25.md` and `foldcrypt/paderborn_spikes.py`
-at commit 9737369. "Spiky" = ≥ 10 `isolated_spikes` (frac 0.5). Bands: 100 Hz ± 3 %, 16 kHz ± 1 %,
+at commit 9742c30. "Spiky" = ≥ 10 `isolated_spikes` (frac 0.5). Bands: 100 Hz ± 3 %, 16 kHz ± 1 %,
 f_e = 4 f_r ± 3 %; Rayleigh p with Bonferroni over ⌈BW·T⌉; α = 1e-3 per band. Let S = number of spiky records.
 
 ## Decision rules
