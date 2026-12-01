@@ -16,7 +16,7 @@ Assumptions (read these):
 4. n=7 shares: share i holds bit i of every Hamming codeword.
    k=4 message bits per block; t=1 correctable error (or 1 erasure) per block.
 5. NOT production crypto: no memory-hard KDF, no side-channel hardening,
-   Hamming is tiny, no audited review. Lab / weekday toy only.
+   Hamming is tiny, no audited review. Lab toy only.
 """
 
 from __future__ import annotations

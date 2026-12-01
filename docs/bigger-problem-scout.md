@@ -36,7 +36,7 @@ FoldAudio fixes **ruined recordings** (music, podcasts, field takes). Real pain,
 - Missing/corrupt peaks in earthquake building response already force reconstruction methods (FaLRTC / low-rank completion) because wireless SHM loses data when it matters most: https://mdpi-res.com/d_attachment/sensors/sensors-21-07327/article_deploy/sensors-21-07327-v4.pdf?version=1636421071
 - Hardware bridge: modulo / Unlimited Sensing ADC prototypes expand usable range without raising bit budget (e.g. FPGA-calibrated modulo ADC; wideband HDR ADC arXiv:2301.09609) — https://ar5iv.labs.arxiv.org/html/2301.09609
 
-**Smallest test (no code in this scout — next weekday if chosen):**
+**Smallest test (no code in this scout — next step if chosen):**
 1. Take a public bridge/building acceleration WAV or synthetic bandlimited shock train.
 2. Hard-clip vs soft-fold at the same “ambient” full-scale.
 3. Recover fold with existing WrapCancel / difference unwrap; score peak error + post-event modal error vs clip.
@@ -140,7 +140,7 @@ FoldAudio fixes **ruined recordings** (music, podcasts, field takes). Real pain,
 
 ## If one is picked
 
-**QuakePeak next weekday slice (suggested):** public SHM/accel clip-vs-fold A/B using existing `foldcrypt/` recover path; one-page plain README “why bridges clip”; stop if peak recovery doesn’t beat clip on real-ish traces.
+**QuakePeak next step (suggested):** public SHM/accel clip-vs-fold A/B using existing `foldcrypt/` recover path; one-page plain README “why bridges clip”; stop if peak recovery doesn’t beat clip on real-ish traces.
 
 **GridFold only after:** one public fault waveform + written note on C37.118 STATUS interaction (when would fold still set invalid?).
 
