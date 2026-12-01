@@ -1,5 +1,5 @@
 # FoldCrypt local check (full), 2026-10-31 16:12 EDT
-# code = 9af4f33 + uncommitted changes
+# code = 4c215d2 + uncommitted changes
 # scripts/local_check.sh: line 47: python: command not found; 
 # scipy not installed
 # ; scripts/local_check.sh: line 49: pip-audit: command not found
