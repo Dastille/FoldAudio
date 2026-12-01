@@ -1,6 +1,6 @@
 # check_cwru_numbers.py --recompute --table13-all, 2026-10-21 09:03 EDT
 # Python 3.13.5 numpy 2.5.4 scipy 1.18.1
-# code = working tree on top of ccf88c6
+# code = working tree on top of 1b7804e
 ## Tables 10-11 (metrics.json)
   OK   cells: run=120 doc=120
   OK   rule correct: run=120 doc=120
