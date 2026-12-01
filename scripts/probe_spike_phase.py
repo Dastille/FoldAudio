@@ -73,7 +73,7 @@ def _summary(tag: str, v: dict) -> None:
 
 
 def main() -> int:
-    print("# prereg artifacts/paderborn/prereg-2026-10-27-phase.md (commit de4d54f)")
+    print("# prereg artifacts/paderborn/prereg-2026-10-27-phase.md (commit a81628c)")
     print("# reference: phase of 95-105 Hz zero-phase band-pass of |i_s| (Clarke of")
     print("#   phase_current_1/2, means removed); 0 deg = ripple maximum")
     print(f"# seed {ps.PHASE_SEED}, null draws {ps.PHASE_NULL_DRAWS}, alpha {ps.ALPHA}")

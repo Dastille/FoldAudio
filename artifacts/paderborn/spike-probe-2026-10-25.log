@@ -1,4 +1,4 @@
-# Paderborn spike-origin probe, 2026-10-25 18:23 EDT, code 7bdc494, prereg artifacts/paderborn/prereg-2026-10-25.md (commit 6fe7fc6)
+# Paderborn spike-origin probe, 2026-10-25 18:23 EDT, code 7ad5ec0, prereg artifacts/paderborn/prereg-2026-10-25.md (commit 452ecb1)
 # python scripts/probe_paderborn_spikes.py  (cache <cache>/paderborn, 12 SHA-256-pinned records)
 bands: pwm16k = 16000 Hz ±1%; kinematic ±3%; BPFO = 3.0543 f_r, BPFI = 4.9457 f_r; decoys (1.37, 3.71, 5.53) f_r; alpha 0.001
 
