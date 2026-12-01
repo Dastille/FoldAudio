@@ -264,7 +264,7 @@ def test_combined_rule_clears_inl_false_ok():
             bits=12,
         ),
     ]
-    # Two seeds keep this light; the weekday falsify uses all five.
+    # Two seeds keep this light; the full falsification run uses all five.
     sweep = fm.run_nonideal_sweep(cfgs, seeds=(7, 8))
     total_naware_fok = sum(r["noise_aware_false_ok"] for r in sweep["rows"])
     total_comb_fok = sum(r["combined_false_ok"] for r in sweep["rows"])

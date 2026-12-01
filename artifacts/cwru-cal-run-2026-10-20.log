@@ -1,6 +1,6 @@
 # FoldAudio local CI + CWRU calibration run (NOTES #8d), 2026-10-20 09:20 EDT
 # Python 3.13.5, numpy 2.5.4, scipy 1.18.1, ruff 0.17.1
-# code = working tree on top of 0b3105e (the commit that adds this log)
+# code = working tree on top of e6707ee (the commit that adds this log)
 ## CWRU cache SHA-256
 f80b0ea04fd06b372a0eaec7c056543ea37e4bb4727a5b173d2a5bacd2aa9cab  ~/.cache/foldcrypt/cwru/105.mat
 daddef5f784879becdf8fefbe2453f11c3cfc8d061a2a671da2f546d1bb48460  ~/.cache/foldcrypt/cwru/109.mat
