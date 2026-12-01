@@ -1,6 +1,6 @@
 """ShockDAQ fail-case map — where fold recovery breaks, and whether it says so.
 
-NOTES slice #1 (2026-10-07 weekday slice). Fold + Itoh unwrap has one hard
+NOTES slice #1 (2026-10-07). Fold + Itoh unwrap has one hard
 limit: consecutive true samples must differ by less than λ. In OEM terms:
 
     max slew rate (V/s)  <  λ · sample_rate
@@ -66,7 +66,7 @@ from .shockdaq import DEFAULT_LAM_V, DEFAULT_SR
 OK_SNR_DB = 60.0
 
 # ---------------------------------------------------------------------------
-# Noise-aware slew rule (NOTES #8, 2026-10-15 weekday slice)
+# Noise-aware slew rule (NOTES #8, 2026-10-15)
 # ---------------------------------------------------------------------------
 #
 # The plain rule max|Δx| < λ is exact on the samples the fold actually sees —
@@ -114,7 +114,7 @@ def noise_aware_slew_ok(
 
 
 # ---------------------------------------------------------------------------
-# Combined derate + noise-aware slew rule (NOTES #8b, 2026-10-16 weekday slice)
+# Combined derate + noise-aware slew rule (NOTES #8b, 2026-10-16)
 # ---------------------------------------------------------------------------
 #
 # Noise margin alone (NOTES #8) clears noisy-row false-ok but leaves 3–4 cells
@@ -357,7 +357,7 @@ def format_quant_sweep(sweep: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Non-ideal front end (NOTES #6, 2026-10-11 Sunday hard push)
+# Non-ideal front end (NOTES #6, 2026-10-11)
 # ---------------------------------------------------------------------------
 #
 # Model (all SYNTHETIC, all named — not any OEM part):
