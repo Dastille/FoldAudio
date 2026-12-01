@@ -1,6 +1,6 @@
 # CWRU measured-record run (ShockDAQ §6.6)
 timestamp_start: 2026-10-17 16:40:01 EDT (UTC-04:00)
-code commit (run executed on): c9b8ac5c7e8471ac5a2708fbefd458d829e06f95 (clean tree: 0 changed files before run)
+code commit (run executed on): a480ef222401486366822e20f29cae5c19ce3894 (clean tree: 0 changed files before run)
 python: Python 3.13.5
 numpy: 2.5.4  scipy: 1.18.1
 platform: Linux 6.12.94+ x86_64

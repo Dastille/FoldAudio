@@ -97,7 +97,7 @@ WebSearch + WebFetch of declassified / classic sources (NSA Boak COMSEC lectures
 - stays inside its own scope,
 - has a software-only v0 success gate before any hardware ask.
 
-Keep #2 as a Sunday memo / optional second lane. Park #3 unless covert-existence tools are explicitly wanted.
+Keep #2 as a memo / optional second lane. Park #3 unless covert-existence tools are explicitly wanted.
 
 ---
 
@@ -131,4 +131,4 @@ Keep #2 as a Sunday memo / optional second lane. Park #3 unless covert-existence
 
 ## Next action if FoldAudio goes ahead
 
-Weekday soft-freeze slice: software-only fold→recover WAV demo + 3-clip A/B table; archive WrapCancel as the *engine*, rebrand README toward FoldAudio product story; leave shares-demo parked.
+Next step: software-only fold→recover WAV demo + 3-clip A/B table; archive WrapCancel as the *engine*, rebrand README toward FoldAudio product story; leave shares-demo parked.
